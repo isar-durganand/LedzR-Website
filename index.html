@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedzR — Private Offline Ledger &amp; Cashbook for Android</title>
+  <meta name="description" content="LedzR is a fast, private, offline-first personal and business cashbook for Android with running daily balances, receipt scanning, shake-to-add, custom PDF statements, and optional Google Drive backup." />
+  <meta name="theme-color" content="#0b1324" />
+  <meta property="og:title" content="LedzR — Private Offline Ledger for Android" />
+  <meta property="og:description" content="Track every rupee with calm precision. Offline-first cashbook with receipt scanning, multi-workspace profiles, and encrypted Google Drive backup." />
+  <meta property="og:image" content="./assets/brand/icon-rounded-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link" aria-label="LedzR Home">
+        <img src="./assets/brand/logo-horizontal-light.png" alt="LedzR" class="brand-logo-light" />
+        <img src="./assets/brand/logo-horizontal-dark.png" alt="LedzR" class="brand-logo-dark" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-link active">Home</a>
+        <a href="./features.html" class="nav-link">Features</a>
+        <a href="./download.html" class="nav-link">Download</a>
+        <a href="./privacy.html" class="nav-link">Privacy</a>
+        <a href="./contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="./download.html" class="btn btn-primary btn-sm nav-desktop-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Get Android App
+        </a>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" data-mobile-drawer>
+    <a href="./index.html" class="nav-link active">Home</a>
+    <a href="./features.html" class="nav-link">Features</a>
+    <a href="./download.html" class="nav-link">Download</a>
+    <a href="./privacy.html" class="nav-link">Privacy Policy</a>
+    <a href="./terms.html" class="nav-link">Terms of Service</a>
+    <a href="./contact.html" class="nav-link">Contact &amp; Support</a>
+    <a href="./download.html" class="btn btn-primary" style="margin-top:12px;">Download LedzR for Android</a>
+  </div>
+
+  <main>
+    <!-- Hero Stage -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Offline-First · Zero Ads · Android
+          </span>
+
+          <h1 class="display-xl reveal reveal-delay-1">
+            Your daily cashbook, <span class="gold-italic">crafted for calm clarity.</span>
+          </h1>
+
+          <p class="lead reveal reveal-delay-2">
+            LedzR records every Cash In, Cash Out, transfer, and scanned receipt right on your phone—with live carry-forward balances, separate workspace profiles, and optional daily backups to your own Google Drive.
+          </p>
+
+          <div class="hero-cta-row reveal reveal-delay-3">
+            <a href="./download.html" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Free APK
+            </a>
+            <a href="./features.html" class="btn btn-secondary">
+              Explore Features
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-meta-strip reveal reveal-delay-3">
+            <div class="meta-stat"><span class="meta-dot"></span> Works 100% offline</div>
+            <div class="meta-stat"><span class="meta-dot"></span> AES-256 encrypted backups</div>
+            <div class="meta-stat"><span class="meta-dot"></span> Multi-currency &amp; INR ready</div>
+          </div>
+        </div>
+
+        <!-- Real Interactive Phone Stage -->
+        <div class="hero-stage reveal reveal-delay-2">
+          <div class="phone-glow" aria-hidden="true"></div>
+
+          <div class="float-pill float-pill-left" aria-hidden="true">
+            <div class="float-icon emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="float-label">Carry Forward</div>
+              <div class="float-value tabular">₹3,602.00</div>
+            </div>
+          </div>
+
+          <div class="float-pill float-pill-right" aria-hidden="true">
+            <div class="float-icon gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="float-label">Vault Backup</div>
+              <div class="float-value">Drive + .lzbk</div>
+            </div>
+          </div>
+
+          <div class="phone-frame" data-phone-stage>
+            <div class="phone-screen">
+              <img src="./assets/screenshots/daily-ledger.png" alt="LedzR Daily Ledger dashboard with carry forward balance and cash out entry" data-phone-screen class="is-active" />
+              <img src="./assets/screenshots/profiles-sheet.jpg" alt="LedzR Workspace Profiles sheet with consolidated net worth" data-phone-screen />
+              <img src="./assets/screenshots/quick-menu.png" alt="LedzR rounded quick tools menu with Export Statement, Scan Receipt, and Shake-to-Add" data-phone-screen />
+              <img src="./assets/screenshots/backup-restore.png" alt="LedzR Backup and Restore vault with Google Drive backup and encrypted local archive" data-phone-screen />
+              <img src="./assets/screenshots/splash-screen.png" alt="LedzR Private Offline Ledger splash screen" data-phone-screen />
+            </div>
+          </div>
+
+          <div class="screen-switcher" role="tablist" aria-label="Preview LedzR app screens">
+            <button type="button" class="screen-tab active" role="tab" aria-selected="true" data-screen-tab>Daily Ledger</button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen-tab>Workspaces</button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen-tab>Quick Menu</button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen-tab>Cloud Vault</button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen-tab>Splash</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Ribbon -->
+    <section class="trust-ribbon" aria-label="Core privacy guarantees">
+      <div class="container trust-grid">
+        <div class="trust-item reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <div class="trust-title">Private by Design</div>
+            <div class="trust-sub">No bank linking or cloud tracking</div>
+          </div>
+        </div>
+        <div class="trust-item reveal reveal-delay-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <div>
+            <div class="trust-title">On-Device Receipt OCR</div>
+            <div class="trust-sub">Scans totals &amp; line items locally</div>
+          </div>
+        </div>
+        <div class="trust-item reveal reveal-delay-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <div>
+            <div class="trust-title">Your Own Google Drive</div>
+            <div class="trust-sub">Optional daily backup via drive.file</div>
+          </div>
+        </div>
+        <div class="trust-item reveal reveal-delay-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <div>
+            <div class="trust-title">Custom PDF &amp; Excel</div>
+            <div class="trust-sub">Export any date range cleanly</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Bento Features -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Built for Real Daily Use</span>
+          <h2 class="display-lg">Everything a cashbook needs, without the clutter.</h2>
+          <p class="lead">Whether you track household spending, a family business, or travel expenses, LedzR keeps every figure accurate and reachable in one thumb reach.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7 featured reveal">
+            <div class="feature-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>True Daily Running Balances &amp; Carry Forward</h3>
+            <p>Open LedzR straight onto today's ledger with your previous balance carried forward automatically. Step back to any date—10th November or last Tuesday—and tapping Cash In or Cash Out pre-fills that exact day.</p>
+            <div class="mini-chip-row">
+              <span class="mini-chip">Daily · Weekly · Monthly · Yearly</span>
+              <span class="mini-chip">Custom Date Ranges</span>
+              <span class="mini-chip">Swipe to Copy or Delete</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-5 reveal reveal-delay-1">
+            <div class="feature-badge emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Double-Shake Quick Entry</h3>
+            <p>Bought coffee or paid an auto fare? Double-shake your phone from any app to pop up a compact cash-out keypad with smart note suggestions—logged in under three seconds.</p>
+            <div class="mini-chip-row">
+              <span class="mini-chip">Screen-Gated (Zero Standby Drain)</span>
+              <span class="mini-chip">On-Screen Overlay</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-4 reveal">
+            <div class="feature-badge blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Multi-Workspace Profiles</h3>
+            <p>Separate Personal, Family, Business, or Trip books with custom currencies, color accents, and a live Consolidated Net Worth view. Rename, edit, or delete workspaces anytime.</p>
+          </article>
+
+          <article class="bento-card span-4 reveal reveal-delay-1">
+            <div class="feature-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+            </div>
+            <h3>Receipt Scanner &amp; Itemized Bills</h3>
+            <p>Point your camera at a printed bill to extract merchant name, total amount, date, and itemized lines offline with on-device ML text recognition.</p>
+          </article>
+
+          <article class="bento-card span-4 reveal reveal-delay-2">
+            <div class="feature-badge rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>Flexible Statement Reports</h3>
+            <p>Generate branded PDF and Excel statements for This Month, Last Month, Last 3 Months, or any custom date range—ready to share with family or your accountant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real App Screenshots Gallery -->
+    <section class="section" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">Real App Screenshots</span>
+          <h2 class="display-lg">See LedzR on an actual Android device.</h2>
+          <p class="lead">Tap any screen to inspect it full-size. Every screenshot below is captured directly from the live Android release.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <figure class="shot-card reveal" data-shot-src="./assets/screenshots/daily-ledger.png" data-shot-title="Daily Ledger" data-shot-caption="Daily Ledger — Carry-forward balance, contextual date picker, and instant Cash In / Cash Out controls.">
+            <div class="shot-frame">
+              <img src="./assets/screenshots/daily-ledger.png" alt="Daily Ledger screen in LedzR" loading="lazy" />
+            </div>
+            <figcaption class="shot-caption">
+              <h4>Daily Ledger</h4>
+              <p>Carry-forward totals, running balance per row, and one-tap Cash In / Out.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal reveal-delay-1" data-shot-src="./assets/screenshots/profiles-sheet.jpg" data-shot-title="Workspace Profiles" data-shot-caption="Workspace Profiles — Switch, rename, edit, or delete separate books while tracking Consolidated Net Worth.">
+            <div class="shot-frame">
+              <img src="./assets/screenshots/profiles-sheet.jpg" alt="Workspace Profiles sheet in LedzR" loading="lazy" />
+            </div>
+            <figcaption class="shot-caption">
+              <h4>Workspace Profiles</h4>
+              <p>Consolidated net worth across Personal, Family, and Business workspaces.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal reveal-delay-2" data-shot-src="./assets/screenshots/quick-menu.png" data-shot-title="Quick Tools Menu" data-shot-caption="Quick Tools Menu — Export Statements, Scan Receipts, Transfers, Calculator, Shake-to-Add, and Backup.">
+            <div class="shot-frame">
+              <img src="./assets/screenshots/quick-menu.png" alt="Quick Tools menu in LedzR" loading="lazy" />
+            </div>
+            <figcaption class="shot-caption">
+              <h4>Quick Power Menu</h4>
+              <p>Statements, receipt scanner, calculator, and shake settings in one tap.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal reveal-delay-3" data-shot-src="./assets/screenshots/backup-restore.png" data-shot-title="Backup & Restore Vault" data-shot-caption="Backup & Restore — Optional daily Google Drive cloud backup plus password-encrypted local .lzbk files.">
+            <div class="shot-frame">
+              <img src="./assets/screenshots/backup-restore.png" alt="Backup and Restore screen in LedzR" loading="lazy" />
+            </div>
+            <figcaption class="shot-caption">
+              <h4>Backup &amp; Restore Vault</h4>
+              <p>Daily Google Drive cloud backup and passphrase-protected .lzbk archives.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Vault Split Band -->
+    <section class="section">
+      <div class="container">
+        <div class="split-band reveal">
+          <div>
+            <span class="eyebrow">Zero-Knowledge Philosophy</span>
+            <h2 class="display-lg" style="margin-top: 14px;">Your finances stay yours—never on our servers.</h2>
+            <p class="lead" style="margin-top: 14px;">
+              LedzR has no central database, no ad SDKs, and no subscription paywalls. Your cashbook lives locally on your phone, protected by optional Biometric / PIN lock and a Stealth Decoy PIN.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Local Encrypted Archives (.lzbk):</strong> Export password-protected backups including every workspace, account, and receipt photo.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Least-Privilege Google Drive Sync:</strong> Uses only Google's narrow <code>drive.file</code> scope—LedzR can only see backup files it creates itself.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Instant Control:</strong> Export to CSV, Excel, or PDF anytime, or revoke Drive access in one click.</span>
+              </li>
+            </ul>
+            <div style="margin-top: 26px;">
+              <a href="./privacy.html" class="btn btn-secondary">Read Full Privacy Policy</a>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center;">
+            <div class="phone-frame" style="width: min(286px, 78vw);">
+              <div class="phone-screen">
+                <img src="./assets/screenshots/backup-restore.png" alt="LedzR Google Drive and Local Encrypted Backup screen" class="is-active" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Launch CTA Banner -->
+    <section class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div style="max-width: 580px;">
+            <span class="eyebrow" style="background:rgba(224,176,79,0.16); color:var(--gold-bright);">Free for Android 7.0+</span>
+            <h2 class="display-lg" style="margin-top:14px; color:#fff;">Ready to keep a cleaner cashbook?</h2>
+            <p class="lead" style="margin-top:10px;">Download LedzR directly for Android—no account required to start, and optional Google Drive backup whenever you want peace of mind.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:14px;">
+            <a href="./download.html" class="btn btn-primary">Download LedzR</a>
+            <a href="./contact.html" class="btn btn-secondary">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-link" aria-label="LedzR Home">
+            <img src="./assets/brand/logo-horizontal-light.png" alt="LedzR" class="brand-logo-light" />
+            <img src="./assets/brand/logo-horizontal-dark.png" alt="LedzR" class="brand-logo-dark" />
+          </a>
+          <p style="color:var(--ink-secondary); font-size:0.92rem; margin-top:14px; max-width:34ch;">
+            Private offline-first ledger and cashbook for Android. Built for speed, transparency, and complete user ownership.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./features.html">Features</a></li>
+            <li><a href="./download.html">Download APK</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Trust</h4>
+          <ul>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="./privacy.html#google-drive">Google Drive Data Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="./contact.html">Contact &amp; FAQ</a></li>
+            <li><a href="mailto:isardurganand@gmail.com">isardurganand@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 LedzR. All rights reserved.</span>
+        <span>Android Package: <code class="tabular">com.ledzr.app</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="lightbox-inner">
+      <img src="" alt="" data-lightbox-img />
+      <p class="lightbox-caption" data-lightbox-caption></p>
+    </div>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Support — LedzR</title>
+  <meta name="description" content="Get support, report a bug, or send feedback to the LedzR team. Plus quick answers to frequently asked questions." />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link" aria-label="LedzR Home">
+        <img src="./assets/brand/logo-horizontal-light.png" alt="LedzR" class="brand-logo-light" />
+        <img src="./assets/brand/logo-horizontal-dark.png" alt="LedzR" class="brand-logo-dark" />
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./features.html" class="nav-link">Features</a>
+        <a href="./download.html" class="nav-link">Download</a>
+        <a href="./privacy.html" class="nav-link">Privacy</a>
+        <a href="./contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="./download.html" class="btn btn-primary btn-sm nav-desktop-cta">Get Android App</a>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" data-mobile-drawer>
+    <a href="./index.html" class="nav-link">Home</a>
+    <a href="./features.html" class="nav-link">Features</a>
+    <a href="./download.html" class="nav-link">Download</a>
+    <a href="./privacy.html" class="nav-link">Privacy Policy</a>
+    <a href="./terms.html" class="nav-link">Terms of Service</a>
+    <a href="./contact.html" class="nav-link active">Contact &amp; Support</a>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow reveal">Direct Developer Support</span>
+        <h1 class="display-xl reveal reveal-delay-1">Questions, feedback, or <span class="gold-italic">bug reports?</span></h1>
+        <p class="lead reveal reveal-delay-2">We read every email personally. Use the quick message builder below or reach out directly at <strong>isardurganand@gmail.com</strong>.</p>
+      </div>
+    </section>
+
+    <section class="container contact-grid">
+      <!-- Structured Email Composer -->
+      <div class="prose-card reveal">
+        <h2 style="margin-top:0;">Send a Message</h2>
+        <p style="margin-bottom:22px;">This form launches your email client with a clean, pre-formatted subject and message—no third-party form trackers.</p>
+
+        <form data-contact-form>
+          <div class="form-field">
+            <label for="contact-name">Your Name</label>
+            <input id="contact-name" type="text" placeholder="e.g. Aarav Sharma" autocomplete="name" />
+          </div>
+
+          <div class="form-field">
+            <label for="contact-topic">Topic</label>
+            <select id="contact-topic">
+              <option value="General Support">General Support</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Google Drive Backup Help">Google Drive Backup Help</option>
+              <option value="Feature Suggestion">Feature Suggestion</option>
+              <option value="Privacy & Data Inquiry">Privacy &amp; Data Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="5" placeholder="Tell us what happened, your phone model if reporting a bug, or what you'd like to see in LedzR..." required></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <button type="submit" class="btn btn-primary">Open in Email App</button>
+            <button type="button" class="btn btn-secondary" data-copy-text="isardurganand@gmail.com">Copy Email Address</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Direct Info + FAQ -->
+      <div class="reveal reveal-delay-1">
+        <div class="prose-card" style="padding:26px; margin-bottom:22px;">
+          <h3 style="margin-top:0;">Direct Support Channels</h3>
+          <p style="margin-bottom:10px;">
+            <strong>Support Email:</strong><br />
+            <a href="mailto:isardurganand@gmail.com" style="color:var(--gold); font-weight:700;">isardurganand@gmail.com</a>
+          </p>
+          <p style="margin:0; font-size:0.9rem;">Typical response time: 24–48 hours. For privacy or Google Drive access questions, please include "Privacy" in the subject line.</p>
+        </div>
+
+        <h3 style="margin:0 0 14px;">Frequently Asked Questions</h3>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Can LedzR read my other files on Google Drive?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">No. LedzR strictly uses Google's narrow <code>drive.file</code> scope, which only allows LedzR to access the backup folder and files created by LedzR itself.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How do I move my data to a new Android phone?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">Either sign in with Google in <em>Backup &amp; Restore</em> and tap <strong>Back Up Now</strong> (then restore on the new phone), or export an encrypted <code>.lzbk</code> file and import it on your new device.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Why didn't Background Shake-to-Add pop up over another app?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">Open the three-dot menu &rarr; <strong>Shake-to-Add</strong>, enable Background Shake, and grant the <strong>Display over other apps</strong> permission so LedzR can show the quick-entry sheet on screen immediately.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Is LedzR really free without ads or subscriptions?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">Yes. LedzR runs offline on your phone with zero ads, zero tracking, and no mandatory subscription.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 LedzR · Private Offline Ledger</span>
+        <div style="display:flex; gap:18px;">
+          <a href="./index.html">Home</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
