@@ -1487,55 +1487,56 @@ button, input, textarea, select {
   transform: translateY(-2px);
 }
 
-/* 12-Screen Symmetry-Style 3-Up Centered Coverflow Carousel */
-.coverflow-carousel {
-  --c-card-w: 252px;
-  --c-step: 320px;
-  --c-height: 556px;
-  position: relative;
+/* 12-Screen Full-Viewport Unboxed Curved Coverflow Carousel */
+.screenshots-section {
+  min-height: calc(100dvh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(14px, 2.2dvh, 28px) 0 clamp(18px, 2.6dvh, 32px);
 }
 
-.coverflow-stage-band {
+.screenshots-header {
+  margin-bottom: clamp(10px, 1.8dvh, 22px);
+  gap: 8px;
+}
+
+.coverflow-carousel {
+  --c-card-h: clamp(260px, 50dvh, 520px);
+  --c-card-w: calc(var(--c-card-h) * 0.461);
+  --c-step: clamp(185px, 28vw, 420px);
+  --c-height: calc(var(--c-card-h) + 28px);
   position: relative;
-  border-radius: 36px;
-  padding: 20px 0 18px;
-  background:
-    radial-gradient(62% 72% at 50% 44%, rgba(201, 148, 45, 0.14), transparent 70%),
-    linear-gradient(180deg, rgba(11, 19, 36, 0.03) 0%, rgba(11, 19, 36, 0.08) 50%, rgba(11, 19, 36, 0.02) 100%);
-  border: 1px solid var(--surface-border);
+  width: 100%;
   overflow: hidden;
 }
 
-[data-theme="dark"] .coverflow-stage-band {
-  background:
-    radial-gradient(58% 68% at 50% 45%, rgba(56, 189, 248, 0.12), rgba(224, 176, 79, 0.08) 45%, transparent 72%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.05) 52%, rgba(255, 255, 255, 0.015) 100%);
-}
-
-.coverflow-stage-band::before {
-  content: "";
+/* Full-bleed subtle curved backdrop band — no rectangular box border */
+.coverflow-curved-band {
   position: absolute;
-  left: -8%;
-  right: -8%;
-  top: 16%;
-  bottom: 14%;
-  border-radius: 50% / 18%;
-  background: radial-gradient(70% 80% at 50% 50%, rgba(11, 19, 36, 0.06), transparent 72%);
+  left: -14%;
+  right: -14%;
+  top: 8%;
+  height: calc(var(--c-height) - 24px);
+  background: radial-gradient(64% 88% at 50% 48%, rgba(11, 19, 36, 0.08) 0%, rgba(11, 19, 36, 0.03) 56%, transparent 82%);
+  clip-path: ellipse(64% 52% at 50% 54%);
   pointer-events: none;
+  z-index: 0;
 }
 
-[data-theme="dark"] .coverflow-stage-band::before {
-  background: radial-gradient(70% 80% at 50% 50%, rgba(255, 255, 255, 0.045), transparent 72%);
+[data-theme="dark"] .coverflow-curved-band {
+  background: radial-gradient(62% 86% at 50% 48%, rgba(255, 255, 255, 0.075) 0%, rgba(56, 189, 248, 0.04) 48%, transparent 78%);
 }
 
 .coverflow-viewport {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: var(--c-height);
   outline: none;
   touch-action: pan-y;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
 .coverflow-viewport:focus-visible {
@@ -1555,11 +1556,11 @@ button, input, textarea, select {
   left: 50%;
   width: var(--c-card-w);
   margin: 0;
-  padding: 12px;
-  border-radius: 30px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 252, 0.84));
-  border: 1px solid var(--surface-border-strong);
-  box-shadow: var(--shadow-md);
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 26px;
+  box-shadow: none;
   transform-origin: center center;
   transform: translate3d(-50%, -50%, 0) scale(0.62);
   opacity: 0;
@@ -1569,15 +1570,14 @@ button, input, textarea, select {
   transition:
     transform 0.56s var(--ease-expo),
     opacity 0.48s var(--ease-expo),
-    filter 0.48s var(--ease-expo),
-    box-shadow 0.45s var(--ease-expo),
-    border-color 0.35s ease;
+    filter 0.48s var(--ease-expo);
   will-change: transform, opacity;
 }
 
-[data-theme="dark"] .coverflow-card {
-  background: linear-gradient(155deg, rgba(28, 36, 54, 0.96), rgba(12, 17, 29, 0.98));
-  border-color: rgba(255, 255, 255, 0.12);
+.coverflow-card:hover {
+  transform: translate3d(-50%, -50%, 0) scale(0.62);
+  box-shadow: none;
+  border-color: transparent;
 }
 
 .coverflow-card.no-transition {
@@ -1585,78 +1585,88 @@ button, input, textarea, select {
 }
 
 .coverflow-card .shot-frame {
-  border-radius: 22px;
-  border: 1px solid var(--surface-border);
+  border-radius: 24px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 22px 54px rgba(11, 19, 36, 0.20);
+  transition: box-shadow 0.45s var(--ease-expo), border-color 0.35s ease;
+}
+
+[data-theme="dark"] .coverflow-card .shot-frame {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68);
 }
 
 .coverflow-card[data-pos="center"] {
-  transform: translate3d(-50%, -50%, 0) scale(1);
+  transform: translate3d(-50%, calc(-50% - 6px), 0) scale(1);
   opacity: 1;
   filter: none;
   z-index: 5;
   pointer-events: auto;
-  border-color: rgba(201, 148, 45, 0.65);
-  box-shadow:
-    0 28px 68px rgba(11, 19, 36, 0.24),
-    0 0 0 1px rgba(201, 148, 45, 0.25),
-    0 0 44px rgba(56, 189, 248, 0.16);
 }
 
-[data-theme="dark"] .coverflow-card[data-pos="center"] {
-  border-color: rgba(125, 211, 252, 0.55);
+.coverflow-card[data-pos="center"] .shot-frame {
+  border-color: rgba(201, 148, 45, 0.72);
   box-shadow:
-    0 32px 76px rgba(0, 0, 0, 0.72),
-    0 0 0 1px rgba(224, 176, 79, 0.32),
-    0 0 52px rgba(56, 189, 248, 0.22);
+    0 30px 72px rgba(11, 19, 36, 0.28),
+    0 0 0 1px rgba(201, 148, 45, 0.30),
+    0 0 48px rgba(56, 189, 248, 0.18);
+}
+
+[data-theme="dark"] .coverflow-card[data-pos="center"] .shot-frame {
+  border-color: rgba(125, 211, 252, 0.65);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(224, 176, 79, 0.35),
+    0 0 56px rgba(56, 189, 248, 0.24);
 }
 
 .coverflow-card[data-pos="center"]:hover {
-  transform: translate3d(-50%, calc(-50% - 4px), 0) scale(1.015);
+  transform: translate3d(-50%, calc(-50% - 10px), 0) scale(1.02);
 }
 
 .coverflow-card[data-pos="left"] {
-  transform: translate3d(calc(-50% - var(--c-step)), -50%, 0) scale(0.82);
-  opacity: 0.46;
-  filter: saturate(0.22) contrast(0.92) brightness(0.92);
+  transform: translate3d(calc(-50% - var(--c-step)), calc(-50% + 16px), 0) perspective(1300px) rotateY(15deg) scale(0.84);
+  opacity: 0.48;
+  filter: saturate(0.20) contrast(0.94) brightness(0.92);
   z-index: 3;
   pointer-events: auto;
 }
 
 .coverflow-card[data-pos="right"] {
-  transform: translate3d(calc(-50% + var(--c-step)), -50%, 0) scale(0.82);
-  opacity: 0.46;
-  filter: saturate(0.22) contrast(0.92) brightness(0.92);
+  transform: translate3d(calc(-50% + var(--c-step)), calc(-50% + 16px), 0) perspective(1300px) rotateY(-15deg) scale(0.84);
+  opacity: 0.48;
+  filter: saturate(0.20) contrast(0.94) brightness(0.92);
   z-index: 3;
   pointer-events: auto;
 }
 
 [data-theme="dark"] .coverflow-card[data-pos="left"],
 [data-theme="dark"] .coverflow-card[data-pos="right"] {
-  opacity: 0.42;
-  filter: saturate(0.15) brightness(0.68);
+  opacity: 0.44;
+  filter: saturate(0.12) brightness(0.68);
 }
 
 .coverflow-card[data-pos="left"]:hover {
-  opacity: 0.78;
-  filter: saturate(0.65) brightness(0.98);
-  transform: translate3d(calc(-50% - var(--c-step)), -50%, 0) scale(0.845);
+  opacity: 0.80;
+  filter: saturate(0.7) brightness(0.98);
+  transform: translate3d(calc(-50% - var(--c-step)), calc(-50% + 13px), 0) perspective(1300px) rotateY(11deg) scale(0.87);
 }
 
 .coverflow-card[data-pos="right"]:hover {
-  opacity: 0.78;
-  filter: saturate(0.65) brightness(0.98);
-  transform: translate3d(calc(-50% + var(--c-step)), -50%, 0) scale(0.845);
+  opacity: 0.80;
+  filter: saturate(0.7) brightness(0.98);
+  transform: translate3d(calc(-50% + var(--c-step)), calc(-50% + 13px), 0) perspective(1300px) rotateY(-11deg) scale(0.87);
 }
 
 .coverflow-card[data-pos="far-left"] {
-  transform: translate3d(calc(-50% - (var(--c-step) * 1.85)), -50%, 0) scale(0.66);
+  transform: translate3d(calc(-50% - (var(--c-step) * 1.85)), calc(-50% + 42px), 0) perspective(1300px) rotateY(26deg) scale(0.66);
   opacity: 0;
   filter: saturate(0.1);
   z-index: 1;
 }
 
 .coverflow-card[data-pos="far-right"] {
-  transform: translate3d(calc(-50% + (var(--c-step) * 1.85)), -50%, 0) scale(0.66);
+  transform: translate3d(calc(-50% + (var(--c-step) * 1.85)), calc(-50% + 42px), 0) perspective(1300px) rotateY(-26deg) scale(0.66);
   opacity: 0;
   filter: saturate(0.1);
   z-index: 1;
@@ -1671,16 +1681,16 @@ button, input, textarea, select {
 /* Caption Bar with Flanking Circular Arrows & Vertical Text Transition */
 .coverflow-caption-bar {
   display: grid;
-  grid-template-columns: 46px minmax(0, 560px) 46px;
+  grid-template-columns: 44px minmax(0, 540px) 44px;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  margin: 26px auto 0;
+  gap: 22px;
+  margin: clamp(8px, 1.4dvh, 18px) auto 0;
 }
 
 .coverflow-nav-btn {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--surface-border-strong);
   background: var(--surface-glass-strong);
@@ -1719,12 +1729,12 @@ button, input, textarea, select {
 .coverflow-text-stage {
   position: relative;
   overflow: hidden;
-  min-height: 112px;
+  min-height: 92px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 4px 6px;
+  padding: 2px 6px;
 }
 
 .coverflow-text-inner {
@@ -1758,17 +1768,17 @@ button, input, textarea, select {
 .coverflow-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.38rem, 2.2vw, 1.8rem);
+  font-size: clamp(1.3rem, 2vw, 1.72rem);
   letter-spacing: -0.02em;
-  margin: 4px 0 6px;
+  margin: 2px 0 4px;
   color: var(--ink-primary);
 }
 
 .coverflow-desc {
   margin: 0 auto;
   max-width: 54ch;
-  font-size: 0.94rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.48;
   color: var(--ink-secondary);
 }
 
@@ -1777,8 +1787,8 @@ button, input, textarea, select {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 14px 24px;
-  margin-top: 14px;
+  gap: 10px 20px;
+  margin-top: clamp(6px, 1dvh, 12px);
 }
 
 .carousel-dots {
@@ -1953,9 +1963,8 @@ button, input, textarea, select {
 /* Responsive Breakpoints */
 @media (max-width: 1120px) {
   .coverflow-carousel {
-    --c-card-w: 228px;
-    --c-step: 266px;
-    --c-height: 506px;
+    --c-card-h: clamp(238px, 44dvh, 430px);
+    --c-step: clamp(165px, 28vw, 310px);
   }
 
   .float-pill-left { left: 0; }
@@ -2029,20 +2038,14 @@ button, input, textarea, select {
 
 @media (max-width: 760px) {
   .coverflow-carousel {
-    --c-card-w: 196px;
-    --c-step: 174px;
-    --c-height: 438px;
-  }
-
-  .coverflow-stage-band {
-    border-radius: 26px;
-    padding: 14px 0;
+    --c-card-h: clamp(236px, 43dvh, 360px);
+    --c-step: clamp(138px, 38vw, 195px);
   }
 
   .coverflow-caption-bar {
     grid-template-columns: 42px minmax(0, 1fr) 42px;
     gap: 12px;
-    margin-top: 18px;
+    margin-top: 10px;
   }
 
   .coverflow-nav-btn {
@@ -2051,7 +2054,7 @@ button, input, textarea, select {
   }
 
   .coverflow-text-stage {
-    min-height: 122px;
+    min-height: 102px;
   }
 
   .carousel-hint {
@@ -2150,18 +2153,16 @@ button, input, textarea, select {
   }
 
   .coverflow-carousel {
-    --c-card-w: 174px;
-    --c-step: 146px;
-    --c-height: 394px;
+    --c-card-h: clamp(220px, 40dvh, 310px);
+    --c-step: clamp(120px, 37vw, 160px);
   }
 
   .coverflow-card {
-    padding: 8px;
-    border-radius: 24px;
+    border-radius: 20px;
   }
 
   .coverflow-card .shot-frame {
-    border-radius: 17px;
+    border-radius: 18px;
   }
 
   .coverflow-caption-bar {
@@ -2169,7 +2170,7 @@ button, input, textarea, select {
   }
 
   .coverflow-text-stage {
-    min-height: 132px;
+    min-height: 112px;
   }
 }
 
