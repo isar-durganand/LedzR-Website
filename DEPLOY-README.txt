@@ -1,36 +1,40 @@
-LedzR Website Deployment & Google OAuth Branding Guide
-======================================================
+LedzR Website & Direct APK Deployment Guide
+===========================================
 
-WHAT'S INSIDE THIS ZIP
-- index.html          -> Flagship landing page with real app screenshots
-- features.html       -> Interactive feature deep-dive page
-- download.html       -> Android APK download & install guide
-- privacy.html        -> Privacy Policy (ready for Google Auth Branding & Limited Use)
-- terms.html          -> Terms of Service
-- contact.html        -> Support email form & FAQ accordion
-- 404.html            -> Custom 404 page
-- manifest.webmanifest -> PWA manifest using LedzR icons
-- assets/brand/       -> Official LedzR logos + google-oauth-logo-120.png (exact 120x120)
-- assets/screenshots/ -> Real Android screenshots of LedzR
+WHAT'S INSIDE THIS ZIP (~2.2 MB)
+- index.html            -> Flagship landing page with Quick Shake-to-Add spotlight & all 12 real screenshots
+- features.html         -> Interactive feature deep-dive with visual walkthroughs & lightbox
+- download.html         -> Direct Android APK download page, SHA-256 checksum & install steps
+- privacy.html          -> Privacy Policy (Google Auth Branding & Limited Use compliant)
+- terms.html            -> Terms of Service
+- contact.html          -> Support email composer & FAQ accordion
+- 404.html              -> Custom 404 page
+- manifest.webmanifest  -> Web manifest using official LedzR icons
+- assets/brand/         -> Official LedzR logos + google-oauth-logo-120.png (exact 120x120)
+- assets/screenshots/   -> All 12 new real Android screenshots of LedzR (web-optimized Retina JPG)
 
-OPTION A: FREE DEPLOY ON CLOUDFLARE PAGES / NETLIFY (FASTEST - 30 SECONDS)
-1. Go to https://pages.cloudflare.com or https://app.netlify.com/drop
-2. Drag and drop the unzipped folder (containing index.html).
-3. You immediately get a free HTTPS URL (e.g., https://ledzr.pages.dev).
+ADDING THE SIGNED APK FOR DIRECT WEBSITE DOWNLOAD
+Because the signed Android APK is ~58 MB (exceeding AI Studio's per-file sync cap for zip files), add it right before deploying:
+1. Export your signed APK from AI Studio (Settings menu -> Generate APK), or grab `app/build/outputs/apk/release/app-release.apk`.
+2. Rename it to `ledzr-v1.0.3.apk` and drop it right next to `index.html` before deploying.
+   - All download buttons on `index.html`, `features.html`, and `download.html` are ALREADY wired to `./ledzr-v1.0.3.apk`!
 
-OPTION B: FREE DEPLOY ON GITHUB PAGES
-1. Create a public GitHub repository named `ledzr` (or `<username>.github.io`).
-2. Upload all files from this ZIP to the root of the `main` branch.
-3. Go to Repository Settings -> Pages -> Source: Deploy from branch `main` (/root).
-4. Your site will be live at https://<username>.github.io/ledzr/
+RECOMMENDED FREE HOSTING
+1. GitHub Pages (Free, up to 100 MB per file — supports `ledzr-v1.0.3.apk` directly):
+   - Create a public GitHub repository named `ledzr` (or `<username>.github.io`).
+   - Upload all unzipped files + `ledzr-v1.0.3.apk` to the root of `main`.
+   - Go to Settings -> Pages -> Source: Deploy from branch `main` (/root).
+   - Live at `https://<username>.github.io/ledzr/`.
 
-ADDING YOUR APK DOWNLOAD LINK
-1. Export your signed release APK from Android Studio / AI Studio.
-2. Upload it to a GitHub Release (or place it alongside index.html as `ledzr-v1.0.3.apk`).
-3. If using GitHub Releases, update the download href in `download.html` to your release APK URL.
+2. Netlify Drop (Free drag-and-drop):
+   - Visit https://app.netlify.com/drop
+   - Drag and drop the unzipped folder containing `index.html` and `ledzr-v1.0.3.apk`.
+
+3. Cloudflare Pages (25 MiB per-file limit):
+   - Host `ledzr-v1.0.3.apk` on a free GitHub Release and replace `./ledzr-v1.0.3.apk` in `index.html`, `features.html`, and `download.html` with your GitHub Release download URL before uploading the folder to Cloudflare Pages.
 
 GOOGLE CLOUD CONSOLE -> GOOGLE AUTH PLATFORM -> BRANDING
-Use these exact values once deployed:
+Use these exact values once your site is live:
 - App name:                 LedzR
 - User support email:       isardurganand@gmail.com
 - App logo:                 Upload `assets/brand/google-oauth-logo-120.png` (exact 120x120 PNG)

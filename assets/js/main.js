@@ -1,4 +1,4 @@
-/* LedzR Website Interactions — Theme Sync, Scroll Reveal, Phone Showcase, Lightbox, FAQ & Mailto */
+/* LedzR Website Interactions — Theme Sync, Scroll Reveal, Phone Showcase, Quick Shake Demo, Gallery Filter, Lightbox & Mailto */
 
 (function () {
   const STORAGE_KEY = 'ledzr_site_theme';
@@ -31,6 +31,17 @@
         updateThemeIcons(next);
       });
     });
+
+    // Toast Utility
+    const toastEl = document.querySelector('[data-toast]');
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
 
     // 2. Sticky Header Shadow & Scroll Progress Bar
     const header = document.querySelector('.site-header');
@@ -76,7 +87,7 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
       );
       reveals.forEach((el) => observer.observe(el));
     } else {
@@ -111,7 +122,7 @@
       if (!reducedMotion) {
         autoCycleTimer = setInterval(() => {
           selectScreen((activeScreenIdx + 1) % screenImgs.length);
-        }, 4800);
+        }, 4600);
       }
     }
 
@@ -127,10 +138,75 @@
       });
     }
 
-    // 6. Screenshot Lightbox Modal
+    // 6. Quick Shake Spotlight Interactive Double-Shake Demo
+    const shakeTrigger = document.querySelector('[data-simulate-shake]');
+    const shakeWrap = document.querySelector('[data-shake-wrap]');
+    if (shakeTrigger && shakeWrap) {
+      shakeTrigger.addEventListener('click', () => {
+        shakeWrap.classList.remove('is-shaking');
+        void shakeWrap.offsetWidth;
+        shakeWrap.classList.add('is-shaking');
+        showToast('Double-shake detected — Quick Cash Out ready over any screen.');
+      });
+    }
+
+    // 7. Vault & Security Split Band Screen Switcher
+    const vaultTabs = document.querySelectorAll('[data-vault-tab]');
+    const vaultScreens = document.querySelectorAll('[data-vault-screen]');
+    if (vaultTabs.length > 0 && vaultScreens.length > 0) {
+      vaultTabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => {
+          vaultTabs.forEach((t, idx) => {
+            t.classList.toggle('active', idx === i);
+            t.setAttribute('aria-selected', String(idx === i));
+          });
+          vaultScreens.forEach((img, idx) => img.classList.toggle('is-active', idx === i));
+        });
+      });
+    }
+
+    // 8. 12-Screenshot Gallery Filter Tabs
+    const galleryTabs = document.querySelectorAll('[data-gallery-filter]');
+    const galleryCards = document.querySelectorAll('[data-gallery-cat]');
+    if (galleryTabs.length > 0 && galleryCards.length > 0) {
+      galleryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-gallery-filter');
+          galleryTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          galleryCards.forEach((card) => {
+            const cats = (card.getAttribute('data-gallery-cat') || '').split(' ');
+            const matches = target === 'all' || cats.includes(target);
+            card.style.display = matches ? '' : 'none';
+          });
+        });
+      });
+    }
+
+    // 9. Screenshot Lightbox Modal with Prev/Next Navigation
     const lightbox = document.querySelector('[data-lightbox]');
     const lightboxImg = document.querySelector('[data-lightbox-img]');
     const lightboxCaption = document.querySelector('[data-lightbox-caption]');
+    const lightboxPrev = document.querySelector('[data-lightbox-prev]');
+    const lightboxNext = document.querySelector('[data-lightbox-next]');
+    let currentGallery = [];
+    let currentLightboxIdx = 0;
+
+    function renderLightboxAt(idx) {
+      if (!currentGallery.length || !lightboxImg) return;
+      currentLightboxIdx = (idx + currentGallery.length) % currentGallery.length;
+      const card = currentGallery[currentLightboxIdx];
+      lightboxImg.src = card.getAttribute('data-shot-src');
+      lightboxImg.alt = card.getAttribute('data-shot-title') || 'LedzR Screenshot';
+      if (lightboxCaption) {
+        const countLabel = `(${currentLightboxIdx + 1}/${currentGallery.length}) `;
+        lightboxCaption.textContent = countLabel + (card.getAttribute('data-shot-caption') || '');
+      }
+    }
+
     const closeLightbox = () => {
       if (!lightbox) return;
       lightbox.classList.remove('open');
@@ -140,15 +216,28 @@
     if (lightbox && lightboxImg) {
       document.querySelectorAll('[data-shot-src]').forEach((card) => {
         card.addEventListener('click', () => {
-          lightboxImg.src = card.getAttribute('data-shot-src');
-          lightboxImg.alt = card.getAttribute('data-shot-title') || 'LedzR Screenshot';
-          if (lightboxCaption) {
-            lightboxCaption.textContent = card.getAttribute('data-shot-caption') || '';
-          }
+          currentGallery = Array.from(document.querySelectorAll('[data-shot-src]')).filter(
+            (el) => el.style.display !== 'none'
+          );
+          const idx = currentGallery.indexOf(card);
+          renderLightboxAt(idx >= 0 ? idx : 0);
           lightbox.classList.add('open');
           document.body.style.overflow = 'hidden';
         });
       });
+
+      if (lightboxPrev) {
+        lightboxPrev.addEventListener('click', (e) => {
+          e.stopPropagation();
+          renderLightboxAt(currentLightboxIdx - 1);
+        });
+      }
+      if (lightboxNext) {
+        lightboxNext.addEventListener('click', (e) => {
+          e.stopPropagation();
+          renderLightboxAt(currentLightboxIdx + 1);
+        });
+      }
 
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) closeLightbox();
@@ -157,11 +246,14 @@
         b.addEventListener('click', closeLightbox);
       });
       document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
         if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') renderLightboxAt(currentLightboxIdx - 1);
+        if (e.key === 'ArrowRight') renderLightboxAt(currentLightboxIdx + 1);
       });
     }
 
-    // 7. FAQ Accordion
+    // 10. FAQ Accordion
     document.querySelectorAll('.faq-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const item = trigger.closest('.faq-item');
@@ -172,30 +264,21 @@
       });
     });
 
-    // 8. Copy Email / Toast Utility
-    const toastEl = document.querySelector('[data-toast]');
-    let toastTimer = null;
-    function showToast(msg) {
-      if (!toastEl) return;
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
-    }
-
+    // 11. Copy Utility (Email / SHA-256)
     document.querySelectorAll('[data-copy-text]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const value = btn.getAttribute('data-copy-text');
+        const label = btn.getAttribute('data-copy-label') || value;
         try {
           await navigator.clipboard.writeText(value);
-          showToast(`Copied ${value}`);
+          showToast(`Copied ${label}`);
         } catch {
-          showToast(value);
+          showToast(label);
         }
       });
     });
 
-    // 9. Contact Page Mailto Composer
+    // 12. Contact Page Mailto Composer
     const contactForm = document.querySelector('[data-contact-form]');
     if (contactForm) {
       contactForm.addEventListener('submit', (e) => {
@@ -216,7 +299,7 @@
       });
     }
 
-    // 10. Feature Category Filter Tabs (features.html)
+    // 13. Feature Category Filter Tabs (features.html)
     const filterTabs = document.querySelectorAll('[data-feature-filter]');
     const featureCards = document.querySelectorAll('[data-feature-category]');
     if (filterTabs.length > 0 && featureCards.length > 0) {
