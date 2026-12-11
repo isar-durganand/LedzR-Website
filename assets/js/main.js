@@ -61,17 +61,24 @@
     const menuBtn = document.querySelector('[data-menu-toggle]');
     const drawer = document.querySelector('[data-mobile-drawer]');
     if (menuBtn && drawer) {
+      const closeDrawer = () => {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      };
       menuBtn.addEventListener('click', () => {
         const open = drawer.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', String(open));
         document.body.style.overflow = open ? 'hidden' : '';
       });
       drawer.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          drawer.classList.remove('open');
-          menuBtn.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        });
+        link.addEventListener('click', closeDrawer);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1040 && drawer.classList.contains('open')) closeDrawer();
       });
     }
 
@@ -165,9 +172,165 @@
       });
     }
 
-    // 8. 12-Screenshot Gallery Filter Tabs
+    // 8. 12-Screenshot Interactive Carousel & Category Filter Tabs
     const galleryTabs = document.querySelectorAll('[data-gallery-filter]');
     const galleryCards = document.querySelectorAll('[data-gallery-cat]');
+    const carouselViewport = document.querySelector('[data-carousel-viewport]');
+    const carouselTrack = document.querySelector('[data-carousel-track]');
+    const carouselDotsWrap = document.querySelector('[data-carousel-dots]');
+    const carouselCounter = document.querySelector('[data-carousel-counter]');
+    const carouselPrevBtns = document.querySelectorAll('[data-carousel-prev]');
+    const carouselNextBtns = document.querySelectorAll('[data-carousel-next]');
+    let suppressShotClickUntil = 0;
+
+    function getVisibleSlides() {
+      return Array.from(galleryCards).filter((card) => card.style.display !== 'none');
+    }
+
+    function getSlideStep() {
+      const visible = getVisibleSlides();
+      if (!visible.length) return 300;
+      const trackStyle = carouselTrack ? window.getComputedStyle(carouselTrack) : null;
+      const gap = trackStyle ? parseFloat(trackStyle.columnGap || trackStyle.gap || '20') || 20 : 20;
+      return visible[0].getBoundingClientRect().width + gap;
+    }
+
+    function getActiveSlideIndex() {
+      if (!carouselViewport) return 0;
+      const visible = getVisibleSlides();
+      if (!visible.length) return 0;
+      const viewportRect = carouselViewport.getBoundingClientRect();
+      const targetCenter = window.innerWidth <= 760
+        ? viewportRect.left + viewportRect.width / 2
+        : viewportRect.left + visible[0].getBoundingClientRect().width / 2 + 12;
+
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      visible.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const dist = Math.abs(center - targetCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    function syncCarouselUI() {
+      if (!carouselViewport) return;
+      const visible = getVisibleSlides();
+      const total = visible.length;
+      const activeIdx = getActiveSlideIndex();
+
+      if (carouselCounter) {
+        const pad = (n) => String(n).padStart(2, '0');
+        carouselCounter.textContent = total ? `${pad(activeIdx + 1)} / ${pad(total)}` : '00 / 00';
+      }
+
+      if (carouselDotsWrap) {
+        carouselDotsWrap.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+          const isActive = idx === activeIdx;
+          dot.classList.toggle('active', isActive);
+          dot.setAttribute('aria-selected', String(isActive));
+        });
+      }
+
+      const maxScroll = Math.max(0, carouselViewport.scrollWidth - carouselViewport.clientWidth);
+      const atStart = carouselViewport.scrollLeft <= 4;
+      const atEnd = carouselViewport.scrollLeft >= maxScroll - 4;
+      carouselPrevBtns.forEach((btn) => { btn.disabled = atStart; });
+      carouselNextBtns.forEach((btn) => { btn.disabled = atEnd || maxScroll <= 4; });
+    }
+
+    function buildCarouselDots() {
+      if (!carouselDotsWrap) return;
+      const visible = getVisibleSlides();
+      carouselDotsWrap.innerHTML = '';
+      visible.forEach((card, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', String(idx === 0));
+        const title = card.getAttribute('data-shot-title') || `Slide ${idx + 1}`;
+        dot.setAttribute('aria-label', `Go to ${title}`);
+        dot.addEventListener('click', () => {
+          if (!carouselViewport) return;
+          const step = getSlideStep();
+          carouselViewport.scrollTo({ left: idx * step, behavior: 'smooth' });
+        });
+        carouselDotsWrap.appendChild(dot);
+      });
+      syncCarouselUI();
+    }
+
+    if (carouselViewport) {
+      let scrollRaf = null;
+      carouselViewport.addEventListener('scroll', () => {
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+        scrollRaf = requestAnimationFrame(syncCarouselUI);
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        requestAnimationFrame(syncCarouselUI);
+      });
+
+      carouselPrevBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          carouselViewport.scrollBy({ left: -getSlideStep(), behavior: 'smooth' });
+        });
+      });
+
+      carouselNextBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          carouselViewport.scrollBy({ left: getSlideStep(), behavior: 'smooth' });
+        });
+      });
+
+      carouselViewport.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          carouselViewport.scrollBy({ left: getSlideStep(), behavior: 'smooth' });
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          carouselViewport.scrollBy({ left: -getSlideStep(), behavior: 'smooth' });
+        }
+      });
+
+      // Desktop pointer drag-to-scroll
+      let isPointerDown = false;
+      let startX = 0;
+      let startScroll = 0;
+      let moved = false;
+
+      carouselViewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isPointerDown = true;
+        moved = false;
+        startX = e.pageX;
+        startScroll = carouselViewport.scrollLeft;
+        carouselViewport.classList.add('is-dragging');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 6) moved = true;
+        carouselViewport.scrollLeft = startScroll - dx;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        carouselViewport.classList.remove('is-dragging');
+        if (moved) suppressShotClickUntil = Date.now() + 180;
+      });
+
+      buildCarouselDots();
+    }
+
     if (galleryTabs.length > 0 && galleryCards.length > 0) {
       galleryTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -182,6 +345,10 @@
             const matches = target === 'all' || cats.includes(target);
             card.style.display = matches ? '' : 'none';
           });
+          if (carouselViewport) {
+            carouselViewport.scrollTo({ left: 0, behavior: 'auto' });
+            buildCarouselDots();
+          }
         });
       });
     }
@@ -216,6 +383,7 @@
     if (lightbox && lightboxImg) {
       document.querySelectorAll('[data-shot-src]').forEach((card) => {
         card.addEventListener('click', () => {
+          if (Date.now() < suppressShotClickUntil) return;
           currentGallery = Array.from(document.querySelectorAll('[data-shot-src]')).filter(
             (el) => el.style.display !== 'none'
           );
