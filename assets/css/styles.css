@@ -94,6 +94,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 18px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -101,6 +102,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: var(--nav-height);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
@@ -257,9 +259,12 @@ button, input, textarea, select {
 
 /* Navigation Bar */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 100;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 200;
   height: var(--nav-height);
   display: flex;
   align-items: center;
@@ -413,7 +418,7 @@ button, input, textarea, select {
 .mobile-drawer {
   position: fixed;
   inset: var(--nav-height) 0 0 0;
-  z-index: 95;
+  z-index: 195;
   background: var(--surface-glass-strong);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -444,6 +449,7 @@ button, input, textarea, select {
 .hero {
   padding: clamp(44px, 7vw, 86px) 0 clamp(56px, 8vw, 96px);
   position: relative;
+  overflow-x: clip;
 }
 
 .hero-grid {
@@ -504,8 +510,8 @@ button, input, textarea, select {
 
 .phone-glow {
   position: absolute;
-  width: 360px;
-  height: 360px;
+  width: min(360px, 86vw);
+  height: min(360px, 86vw);
   border-radius: 50%;
   background: radial-gradient(circle, var(--gold-tint) 0%, var(--blue-tint) 48%, transparent 72%);
   filter: blur(28px);
@@ -580,12 +586,12 @@ button, input, textarea, select {
 }
 
 .float-pill-left {
-  left: -34px;
+  left: -18px;
   top: 22%;
 }
 
 .float-pill-right {
-  right: -30px;
+  right: -14px;
   bottom: 18%;
   animation-delay: -3s;
 }
@@ -995,6 +1001,8 @@ button, input, textarea, select {
 }
 
 .prose-card {
+  min-width: 0;
+  max-width: 100%;
   background: var(--surface-glass-strong);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-lg);
@@ -1020,8 +1028,10 @@ button, input, textarea, select {
 }
 
 .prose-card p,
-.prose-card li {
+.prose-card li,
+.prose-card a {
   color: var(--ink-secondary);
+  overflow-wrap: anywhere;
 }
 
 .prose-card ul {
@@ -1989,7 +1999,16 @@ button, input, textarea, select {
   .feature-visual-row,
   .contact-grid,
   .home-faq-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-grid > *,
+  .split-band > *,
+  .shake-spotlight-grid > *,
+  .feature-visual-row > *,
+  .contact-grid > *,
+  .prose-shell > * {
+    min-width: 0;
   }
 
   .feature-visual-row.is-reversed .feature-visual-media {
@@ -2014,7 +2033,7 @@ button, input, textarea, select {
   }
 
   .prose-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     padding: 32px 0 64px;
   }
@@ -2099,6 +2118,14 @@ button, input, textarea, select {
     padding: 0 16px;
   }
 
+  .brand-link img {
+    height: 26px;
+  }
+
+  .nav-inner {
+    gap: 12px;
+  }
+
   .display-xl {
     font-size: clamp(2rem, 8.6vw, 2.5rem);
   }
@@ -2123,12 +2150,16 @@ button, input, textarea, select {
   }
 
   .trust-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
   .release-specs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-grid {
+    padding: 28px 0 60px;
   }
 
   .shake-spotlight,
@@ -2137,13 +2168,21 @@ button, input, textarea, select {
   .feature-visual-row,
   .prose-card {
     border-radius: 24px;
-    padding: 22px 18px;
+    padding: 22px 16px;
   }
 
   .shake-steps li {
     grid-template-columns: 34px minmax(0, 1fr);
     gap: 12px;
-    padding: 12px 13px;
+    padding: 12px 12px;
+  }
+
+  .shake-phone-wrap .phone-frame {
+    width: min(260px, 74vw) !important;
+  }
+
+  .shake-wave {
+    inset: -10px;
   }
 
   .screen-tab {

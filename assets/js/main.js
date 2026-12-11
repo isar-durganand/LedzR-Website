@@ -82,21 +82,36 @@
       });
     }
 
-    // 4. Scroll Reveal Choreography
-    const reveals = document.querySelectorAll('.reveal');
+    // 4. Scroll Reveal Choreography (with viewport & scroll fallback so tall mobile blocks never stay hidden)
+    const reveals = Array.from(document.querySelectorAll('.reveal'));
+    const revealVisibleInViewport = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach((el) => {
+        if (el.classList.contains('visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 60) {
+          el.classList.add('visible');
+        }
+      });
+    };
+
     if ('IntersectionObserver' in window && reveals.length > 0) {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 60) {
               entry.target.classList.add('visible');
               observer.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.01, rootMargin: '60px 0px 60px 0px' }
       );
       reveals.forEach((el) => observer.observe(el));
+      revealVisibleInViewport();
+      window.addEventListener('load', revealVisibleInViewport, { passive: true });
+      window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
+      window.addEventListener('resize', revealVisibleInViewport, { passive: true });
     } else {
       reveals.forEach((el) => el.classList.add('visible'));
     }
