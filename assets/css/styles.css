@@ -1316,14 +1316,31 @@ button, input, textarea, select {
   color: var(--ink-muted);
 }
 
-/* Reveal Animations */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reveal Animations (progressive enhancement — visible by default without JS) */
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-ready .reveal {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.72s var(--ease-expo), transform 0.72s var(--ease-expo);
 }
 
-.reveal.visible {
+html.js-ready .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1859,7 +1876,37 @@ button, input, textarea, select {
   color: var(--gold);
 }
 
-/* Home FAQ Section */
+/* Home FAQ Section & Comparison Table */
+.compare-card {
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3.5vw, 34px);
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-card .table-wrap {
+  margin: 0;
+  border-radius: 16px;
+}
+
+.compare-card .data-table th:nth-child(2),
+.compare-card .data-table td:nth-child(2) {
+  background: var(--gold-tint);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.compare-pill-good {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--emerald-tint);
+  color: var(--emerald);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .home-faq-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

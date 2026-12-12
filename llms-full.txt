@@ -1,0 +1,60 @@
+# LedzR — Complete Product, Technical & Privacy Reference (v1.0.3)
+
+## Overview
+LedzR (`com.ledzr.app`) is an offline-first personal, household, and small-business cashbook and expense ledger built for Android 7.0+ (API 24+). All financial data is stored locally on-device in an app-private Room/SQLite database with zero central developer servers, zero account sign-up required, zero ads, and zero behavioral analytics trackers.
+
+- Official Website: https://ledzr.vercel.app/
+- Features Page: https://ledzr.vercel.app/features
+- Download Page: https://ledzr.vercel.app/download
+- Privacy Policy: https://ledzr.vercel.app/privacy
+- Terms of Service: https://ledzr.vercel.app/terms
+- Contact & Support: https://ledzr.vercel.app/contact (`isardurganand@gmail.com`)
+
+## Release & Verification Details
+- Application Name: LedzR
+- Android Package: `com.ledzr.app`
+- Current Version: `1.0.3` (versionCode `4`)
+- File Size: `57.5 MB` (`60,310,230` bytes)
+- Direct APK URL: https://ledzr.vercel.app/ledzr-v1.0.3.apk
+- Signed GitHub Release URL: https://github.com/isar-durganand/LedzR-Website/releases/download/v1.0.3/LedzR-v1.0.3.apk
+- APK File SHA-256: `0e2d4e18aac6c27a4778285ac70edd6bb253848cf35f7a207283cd2ce97d317d`
+- Price & Licensing: 100% Free, no advertisements, no subscription paywalls.
+
+## Core Features
+1. **Quick Shake-to-Add (24/7 Screen-Gated Floating Overlay)**
+   - Double-shake your Android device over the home screen or any app while the screen is awake to trigger a translucent Quick Cash Out keypad.
+   - Includes quick category chips (`Lunch`, `Fuel`, `Tea / Snacks`, `Shopping`), optional note input, and direct saving into the active Workspace & Account.
+   - Screen-gated accelerometer listener pauses automatically when the phone screen turns off for virtually zero standby battery drain.
+
+2. **Contextual Daily Ledger & Carry Forward**
+   - Opens directly onto today's daily cashbook with the previous day's closing balance carried forward automatically.
+   - Supports All, Daily, Weekly, Monthly, Yearly, and Custom date filters, search, sort, per-row running balance, and swipe-left to duplicate or delete entries (with confirmation & Recycle Bin recovery).
+   - Stepping to any past or future date and tapping Cash In or Cash Out pre-selects that exact date automatically.
+
+3. **Workspace Profiles & Multi-Account Transfers**
+   - Create, switch, rename, edit (currency & color accent), and safely delete separate Workspaces (Personal, Family, Business, Trip) while tracking Consolidated Net Worth.
+   - Track Cash, Bank, and Wallet accounts with opening balances, view All Accounts in one unified feed, and perform atomic transfers between accounts.
+
+4. **Rich Transaction Editor, On-Device Receipt OCR & Attachments**
+   - Built-in inline calculator, custom categories, itemized bill line items, IOU/Lend flag, and Camera, Gallery, or PDF/file attachments.
+   - Offline on-device Camera Receipt OCR extracts merchant details, totals, and line items without uploading images to external servers.
+
+5. **Analytics, Budgets & Interactive Cashflow Calendar**
+   - Savings Rate ring, Daily Burn rate and projected monthly spend, 6-Month Cashflow bar + net trend chart, Category donut chart, monthly category Budgets, and interactive daily calendar showing green Cash In and red Cash Out totals per day.
+
+6. **Built-In Financial Utilities Suite**
+   - Branded PDF, Excel (`.xlsx`), and CSV statements for preset or custom From–To date ranges.
+   - Cash Denomination Counter for physical notes and coins reconciliation.
+   - Quick Notebook with 1-tap conversion into real ledger entries.
+   - IOU Tracker (lent/borrowed settlement tracking) and Recurring Bills with auto-post & reminders.
+   - Recycle Bin for restoring accidentally deleted transactions.
+
+7. **Security, Encryption & Google Drive Backup**
+   - Fingerprint/Face Biometric Unlock, 4–6 digit App PIN, and an optional Stealth Decoy PIN that opens a separate decoy workspace.
+   - Passphrase-protected AES-256-GCM encrypted `.lzbk` local archive export/import plus 5 rolling on-device auto-snapshots and legacy `cashbook.db` import.
+   - Optional Google Drive Backup (daily or manual) stored exclusively inside the user's private `LedzR Backups` Google Drive folder using Google's narrow `https://www.googleapis.com/auth/drive.file` scope (plus `userinfo.email` and `userinfo.profile` for displaying connected account status). Adheres strictly to the Google API Services User Data Policy (Limited Use).
+
+## Frequently Asked Questions
+- **Is LedzR free and offline?** Yes. LedzR works 100% offline with zero ads, zero trackers, and no subscription fees.
+- **Can LedzR read other files on my Google Drive?** No. It uses only Google's `drive.file` scope, accessing only the `LedzR Backups` folder and files created by LedzR.
+- **How do I install LedzR APK on Android?** Download `LedzR-v1.0.3.apk` from https://ledzr.vercel.app/download, open the file from Downloads/Files, allow installation from your browser if prompted, and tap Install.

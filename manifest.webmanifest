@@ -2,7 +2,7 @@
   "name": "LedzR — Private Offline Ledger",
   "short_name": "LedzR",
   "description": "Fast, private, offline-first personal and business cashbook for Android with receipt scanning, multi-profile workspaces, and optional encrypted Google Drive backup.",
-  "start_url": "./index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#f6f8fc",
   "theme_color": "#0b1324",

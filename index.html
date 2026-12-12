@@ -11,6 +11,8 @@
   <meta name="google-site-verification" content="Azs9cG9mfvERDQsXA4lDGu3zS8409VZGvoVjmVDR9aw" />
   <meta name="theme-color" content="#0b1324" />
   <link rel="canonical" href="https://ledzr.vercel.app/" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://ledzr.vercel.app/llms.txt" />
+  <script>document.documentElement.classList.add('js-ready');</script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LedzR" />
   <meta property="og:locale" content="en_US" />
@@ -40,13 +42,17 @@
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": "https://ledzr.vercel.app/#website",
         "name": "LedzR",
-        "alternateName": ["LedzR App", "LedzR Private Offline Ledger"],
+        "alternateName": ["LedzR App", "LedzR Private Offline Ledger", "LedzR Cashbook"],
         "url": "https://ledzr.vercel.app/",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://ledzr.vercel.app/#org" },
         "description": "Private offline-first personal and business cashbook for Android with Quick Shake-to-Add, receipt OCR, analytics, and Google Drive backup."
       },
       {
         "@type": "Organization",
+        "@id": "https://ledzr.vercel.app/#org",
         "name": "LedzR",
         "url": "https://ledzr.vercel.app/",
         "logo": {
@@ -55,6 +61,9 @@
           "width": 512,
           "height": 512
         },
+        "sameAs": [
+          "https://github.com/isar-durganand/LedzR-Website"
+        ],
         "contactPoint": {
           "@type": "ContactPoint",
           "email": "isardurganand@gmail.com",
@@ -63,6 +72,7 @@
       },
       {
         "@type": "SoftwareApplication",
+        "@id": "https://ledzr.vercel.app/#app",
         "name": "LedzR — Private Offline Ledger & Cashbook",
         "alternateName": "LedzR",
         "applicationCategory": "FinanceApplication",
@@ -73,6 +83,8 @@
         "fileSize": "57.5 MB",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": { "@id": "https://ledzr.vercel.app/#org" },
+        "publisher": { "@id": "https://ledzr.vercel.app/#org" },
         "downloadUrl": "https://ledzr.vercel.app/ledzr-v1.0.3.apk",
         "installUrl": "https://ledzr.vercel.app/download",
         "url": "https://ledzr.vercel.app/",
@@ -106,13 +118,14 @@
       },
       {
         "@type": "FAQPage",
+        "@id": "https://ledzr.vercel.app/#faq-schema",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "Is LedzR completely free and does it work offline?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. LedzR is 100% free with zero ads, zero trackers, and no subscription paywalls. Every cashbook feature—including daily ledgers, receipt OCR, analytics, PDF/Excel exports, and biometric lock—works offline on your Android device."
+              "text": "Yes. LedzR is 100% free with zero ads, zero trackers, and no subscription paywalls. Every cashbook feature—daily ledgers, receipt OCR, analytics, PDF/Excel exports, and biometric lock—works completely offline on Android."
             }
           },
           {
@@ -120,7 +133,7 @@
             "name": "How does Quick Shake-to-Add work without draining battery?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Quick Shake-to-Add listens to the accelerometer only while your phone screen is awake and pauses immediately when the screen turns off, giving virtually zero standby battery drain."
+              "text": "Quick Shake-to-Add listens to the accelerometer strictly while your phone screen is awake and pauses immediately when locked, resulting in virtually zero standby battery drain."
             }
           },
           {
@@ -128,7 +141,7 @@
             "name": "How are my LedzR backups secured?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "LedzR supports local AES-256 encrypted .lzbk archives, 5 rolling on-device auto-snapshots, and optional Google Drive daily backups using Google's narrow drive.file scope so LedzR only touches its own LedzR Backups folder."
+              "text": "LedzR supports password-protected AES-256 encrypted .lzbk archives, 5 rolling on-device auto-snapshots, and optional Google Drive daily backups using Google's narrow drive.file scope so LedzR only touches its own LedzR Backups folder."
             }
           },
           {
@@ -136,7 +149,23 @@
             "name": "Can I separate personal, family, and business cashbooks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can create isolated Workspace Profiles with custom currencies, color accents, and multiple accounts (Cash, Bank, Wallet) while tracking Consolidated Net Worth."
+              "text": "Yes. Create unlimited isolated Workspace Profiles with independent currencies, color accents, and accounts (Cash, Bank, Wallet) while viewing your Consolidated Net Worth."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can LedzR scan receipts and export PDF or Excel statements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LedzR includes offline on-device Camera Receipt OCR for scanning bills and totals, plus one-tap branded PDF, Excel (.xlsx), and CSV exports for any custom date range."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I download and verify the official LedzR Android APK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the signed LedzR-v1.0.3.apk (57.5 MB) from https://ledzr.vercel.app/download and optionally verify its SHA-256 checksum (0e2d4e18aac6c27a4778285ac70edd6bb253848cf35f7a207283cd2ce97d317d) before installing."
             }
           }
         ]
@@ -153,19 +182,19 @@
   <!-- Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="./index.html" class="brand-link" aria-label="LedzR Home">
+      <a href="/" class="brand-link" aria-label="LedzR Home">
         <img src="./assets/brand/logo-horizontal-light.png" alt="LedzR" width="1200" height="318" class="brand-logo-light" fetchpriority="high" />
         <img src="./assets/brand/logo-horizontal-dark.png" alt="LedzR" width="1200" height="318" class="brand-logo-dark" />
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="./index.html" class="nav-link active">Home</a>
+        <a href="/" class="nav-link active">Home</a>
         <a href="#quick-shake" class="nav-link">Quick Shake</a>
-        <a href="./features.html" class="nav-link">Features</a>
-        <a href="./download.html" class="nav-link">Download</a>
-        <a href="./privacy.html" class="nav-link">Privacy</a>
-        <a href="./terms.html" class="nav-link">Terms</a>
-        <a href="./contact.html" class="nav-link">Contact</a>
+        <a href="/features" class="nav-link">Features</a>
+        <a href="/download" class="nav-link">Download</a>
+        <a href="/privacy" class="nav-link">Privacy</a>
+        <a href="/terms" class="nav-link">Terms</a>
+        <a href="/contact" class="nav-link">Contact</a>
       </nav>
 
       <div class="nav-actions">
@@ -173,7 +202,7 @@
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
-        <a href="./ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary btn-sm nav-desktop-cta">
+        <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary btn-sm nav-desktop-cta">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download APK
         </a>
@@ -185,14 +214,14 @@
   </header>
 
   <div class="mobile-drawer" data-mobile-drawer>
-    <a href="./index.html" class="nav-link active">Home</a>
+    <a href="/" class="nav-link active">Home</a>
     <a href="#quick-shake" class="nav-link">Quick Shake-to-Add</a>
-    <a href="./features.html" class="nav-link">All Features</a>
-    <a href="./download.html" class="nav-link">Download &amp; Install</a>
-    <a href="./privacy.html" class="nav-link">Privacy Policy</a>
-    <a href="./terms.html" class="nav-link">Terms of Service</a>
-    <a href="./contact.html" class="nav-link">Contact &amp; Support</a>
-    <a href="./ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary" style="margin-top:12px;">Download LedzR v1.0.3 APK</a>
+    <a href="/features" class="nav-link">All Features</a>
+    <a href="/download" class="nav-link">Download &amp; Install</a>
+    <a href="/privacy" class="nav-link">Privacy Policy</a>
+    <a href="/terms" class="nav-link">Terms of Service</a>
+    <a href="/contact" class="nav-link">Contact &amp; Support</a>
+    <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary" style="margin-top:12px;">Download LedzR v1.0.3 APK</a>
   </div>
 
   <main id="main-content">
@@ -200,21 +229,21 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow reveal">
+          <span class="eyebrow">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Offline-First · Quick Shake-to-Add · Zero Ads
           </span>
 
-          <h1 class="display-xl reveal reveal-delay-1">
+          <h1 class="display-xl">
             Your daily cashbook, <span class="gold-italic">crafted for calm clarity.</span>
           </h1>
 
-          <p class="lead reveal reveal-delay-2">
+          <p class="lead">
             LedzR logs every Cash In, Cash Out, transfer, and scanned receipt offline on your phone—complete with double-shake quick entry over any screen, live carry-forward balances, analytics, and optional daily backups to your own Google Drive.
           </p>
 
-          <div class="hero-cta-row reveal reveal-delay-3">
-            <a href="./ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary">
+          <div class="hero-cta-row">
+            <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download APK (v1.0.3 · 57.5 MB)
             </a>
@@ -224,7 +253,7 @@
             </a>
           </div>
 
-          <div class="hero-meta-strip reveal reveal-delay-3">
+          <div class="hero-meta-strip">
             <div class="meta-stat"><span class="meta-dot"></span> Works 100% offline</div>
             <div class="meta-stat"><span class="meta-dot"></span> Biometric + Decoy PIN</div>
             <div class="meta-stat"><span class="meta-dot"></span> Android 7.0+ · Free</div>
@@ -232,7 +261,7 @@
         </div>
 
         <!-- Real Interactive Phone Stage -->
-        <div class="hero-stage reveal reveal-delay-2">
+        <div class="hero-stage">
           <div class="phone-glow" aria-hidden="true"></div>
 
           <div class="float-pill float-pill-left" aria-hidden="true">
@@ -366,7 +395,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                   Preview Double-Shake Motion
                 </button>
-                <a href="./ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary">
+                <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary">
                   Try It on Your Phone
                 </a>
               </div>
@@ -449,7 +478,7 @@
         </div>
 
         <div style="text-align:center; margin-top:34px;" class="reveal">
-          <a href="./features.html" class="btn btn-secondary">
+          <a href="/features" class="btn btn-secondary">
             Explore Full Feature Breakdown
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -481,72 +510,84 @@
               <div class="shot-frame">
                 <img src="./assets/screenshots/quick-shake-overlay.jpg" alt="Quick Shake Cash Out floating overlay" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Quick Shake Overlay</h4><p>Double-shake anywhere while your screen is on to pop up the instant Cash Out keypad over any app.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="daily" data-shot-src="./assets/screenshots/daily-ledger.jpg" data-shot-title="Daily Cashbook" data-shot-tag="Ledger" data-shot-desc="Carry-forward balance, contextual date stepper, running balance per entry, and instant Cash In / Cash Out." data-shot-caption="Daily Ledger — Carry-forward balance, contextual date stepper, running balance per entry, and instant Cash In / Cash Out buttons.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/daily-ledger.jpg" alt="Daily Ledger screen in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Daily Cashbook</h4><p>Carry-forward balance, contextual date stepper, running balance per entry, and instant Cash In / Cash Out.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="daily" data-shot-src="./assets/screenshots/entry-editor.jpg" data-shot-title="Smart Entry Editor" data-shot-tag="Capture" data-shot-desc="Built-in amount calculator, offline Receipt OCR, itemized bill lines, IOU/Lend tag, and Camera or PDF attachments." data-shot-caption="Add & Edit Transaction — Cash In/Out toggle, date/time stepper, built-in calculator, categories, Scan Receipt OCR, itemized items, IOU/Lend, and Camera/Gallery/PDF attachments.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/entry-editor.jpg" alt="Transaction entry editor in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Smart Entry Editor</h4><p>Built-in amount calculator, offline Receipt OCR, itemized bill lines, IOU/Lend tag, and Camera or PDF attachments.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="daily" data-shot-src="./assets/screenshots/workspace-profiles.jpg" data-shot-title="Workspace Profiles" data-shot-tag="Workspaces" data-shot-desc="Track Consolidated Net Worth and switch, create, rename, edit, or safely delete isolated workspaces." data-shot-caption="Workspace Profiles — Track Consolidated Net Worth and switch, create, rename, edit, or delete isolated workspaces.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/workspace-profiles.jpg" alt="Workspace Profiles sheet in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Workspace Profiles</h4><p>Track Consolidated Net Worth and switch, create, rename, edit, or safely delete isolated workspaces.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="daily" data-shot-src="./assets/screenshots/account-picker.jpg" data-shot-title="Multi-Account Picker" data-shot-tag="Accounts" data-shot-desc="View All Accounts combined or switch between Family, Personal, Cash, and Bank accounts with opening balances." data-shot-caption="Multi-Account Switcher — View All Accounts combined or switch between Family, Personal, Cash, and Bank accounts with opening balances.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/account-picker.jpg" alt="Select Ledger Account sheet in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Multi-Account Picker</h4><p>View All Accounts combined or switch between Family, Personal, Cash, and Bank accounts with opening balances.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="insights" data-shot-src="./assets/screenshots/analytics-budgets.jpg" data-shot-title="Analytics &amp; Budgets" data-shot-tag="Insights" data-shot-desc="Savings Rate ring, Daily Burn rate, 6-Month Cashflow bar and net trend chart, Category donut, and budgets." data-shot-caption="Analytics & Budgets — Overview, By Account, All Feed, Budgets, Savings Rate ring, Daily Burn rate, 6-Month Cashflow chart, Category donut, and 1-tap PDF export.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/analytics-budgets.jpg" alt="Analytics and Budgets dashboard in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Analytics &amp; Budgets</h4><p>Savings Rate ring, Daily Burn rate, 6-Month Cashflow bar and net trend chart, Category donut, and budgets.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="insights" data-shot-src="./assets/screenshots/calendar-view.jpg" data-shot-title="Cashflow Calendar" data-shot-tag="Calendar" data-shot-desc="Inspect monthly totals and per-day green/red cashflow; tap any day to view entries or add a pre-dated transaction." data-shot-caption="Calendar View — Inspect monthly totals and per-day green/red cashflow; tap any day to view entries or add a pre-dated transaction.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/calendar-view.jpg" alt="Monthly Calendar view in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Cashflow Calendar</h4><p>Inspect monthly totals and per-day green/red cashflow; tap any day to view entries or add a pre-dated transaction.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="insights" data-shot-src="./assets/screenshots/tools-hub.jpg" data-shot-title="Tools &amp; Utilities Hub" data-shot-tag="Utilities" data-shot-desc="Export PDF/Excel/CSV, Scan Receipt, Cash Counter, Notebook, IOU Tracker, Recurring Bills, and Recycle Bin." data-shot-caption="Tools & Utilities Hub — Export PDF/Excel/CSV, Scan Receipt, Cash Counter, Notebook, IOU Tracker, Recurring Bills, Accounts, Recycle Bin, Backup, and Shake-to-Add.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/tools-hub.jpg" alt="Tools and Utilities hub in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Tools &amp; Utilities Hub</h4><p>Export PDF/Excel/CSV, Scan Receipt, Cash Counter, Notebook, IOU Tracker, Recurring Bills, and Recycle Bin.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="insights" data-shot-src="./assets/screenshots/quick-menu.jpg" data-shot-title="Quick Power Menu" data-shot-tag="Shortcuts" data-shot-desc="One-tap access to Export Statement, Scan Receipt, Accounts &amp; Transfers, Calculator, Sort, and Settings." data-shot-caption="Quick Power Menu — Instant access to Export Statement, Scan Receipt, Accounts & Transfers, Calculator, Sort, Shake-to-Add, Backup & Restore, and Settings.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/quick-menu.jpg" alt="Quick Power Menu in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Quick Power Menu</h4><p>One-tap access to Export Statement, Scan Receipt, Accounts &amp; Transfers, Calculator, Sort, and Settings.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="vault" data-shot-src="./assets/screenshots/backup-restore.jpg" data-shot-title="Drive &amp; .lzbk Backup" data-shot-tag="Cloud Vault" data-shot-desc="Google Drive daily or manual cloud sync, AES-256 encrypted local .lzbk archives, and 5 rolling auto-snapshots." data-shot-caption="Backup & Restore — Google Drive daily/manual cloud sync, AES-256 encrypted local .lzbk archive export/share, restore, and 5 rolling on-device auto-backups.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/backup-restore.jpg" alt="Backup and Restore screen in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Drive &amp; .lzbk Backup</h4><p>Google Drive daily or manual cloud sync, AES-256 encrypted local .lzbk archives, and 5 rolling auto-snapshots.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="vault" data-shot-src="./assets/screenshots/settings-screen.jpg" data-shot-title="Appearance &amp; Controls" data-shot-tag="Settings" data-shot-desc="System/Light/Dark themes, High-Contrast Mode, Reduce Motion, App PIN Lock, Biometrics, and Shake controls." data-shot-caption="Settings — System/Light/Dark themes, High-Contrast Mode, Reduce Motion, Keep Screen On, 4–6 digit App PIN Lock, Biometric Unlock, and Shake-to-Add controls.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/settings-screen.jpg" alt="Settings screen in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Appearance &amp; Controls</h4><p>System/Light/Dark themes, High-Contrast Mode, Reduce Motion, App PIN Lock, Biometrics, and Shake controls.</p></figcaption>
             </figure>
 
             <figure class="shot-card coverflow-card" data-gallery-cat="vault" data-shot-src="./assets/screenshots/biometric-lock.jpg" data-shot-title="Biometric App Lock" data-shot-tag="Security" data-shot-desc="Protect LedzR with Fingerprint or Face unlock, 4–6 digit App PIN, or an isolated Stealth Decoy PIN." data-shot-caption="Biometric & PIN Lock — Protect LedzR with Fingerprint/Face unlock, 4–6 digit PIN, or a Stealth Decoy PIN.">
               <div class="shot-frame">
                 <img src="./assets/screenshots/biometric-lock.jpg" alt="Biometric unlock screen in LedzR" width="780" height="1693" loading="lazy" decoding="async" />
               </div>
+              <figcaption class="sr-only"><h4>Biometric App Lock</h4><p>Protect LedzR with Fingerprint or Face unlock, 4–6 digit App PIN, or an isolated Stealth Decoy PIN.</p></figcaption>
             </figure>
           </div>
         </div>
@@ -605,8 +646,8 @@
               </li>
             </ul>
             <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top: 26px;">
-              <a href="./privacy.html" class="btn btn-secondary">Read Full Privacy Policy</a>
-              <a href="./download.html" class="btn btn-primary">Download LedzR</a>
+              <a href="/privacy" class="btn btn-secondary">Read Full Privacy Policy</a>
+              <a href="/download" class="btn btn-primary">Download LedzR</a>
             </div>
           </div>
 
@@ -626,13 +667,70 @@
       </div>
     </section>
 
+    <!-- Comparison Section for Search & AI Discovery -->
+    <section id="comparison" class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">Why LedzR Stands Apart</span>
+          <h2 class="display-lg">Built for privacy and speed, not ad impressions.</h2>
+          <p class="lead">Compare LedzR offline Android cashbook against typical cloud-hosted expense and ledger apps.</p>
+        </div>
+
+        <div class="compare-card reveal">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>LedzR (v1.0.3)</th>
+                  <th>Typical Cloud Expense Apps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Storage &amp; Account</strong></td>
+                  <td><span class="compare-pill-good">100% Offline SQLite · No Sign-Up</span></td>
+                  <td>Mandatory login &amp; developer servers</td>
+                </tr>
+                <tr>
+                  <td><strong>Instant Expense Capture</strong></td>
+                  <td>Quick Shake-to-Add 24/7 overlay over any screen</td>
+                  <td>Must unlock, open app, and navigate menus</td>
+                </tr>
+                <tr>
+                  <td><strong>Ads &amp; Subscriptions</strong></td>
+                  <td><span class="compare-pill-good">Zero Ads · Free Forever</span></td>
+                  <td>Banner ads or monthly pro paywalls</td>
+                </tr>
+                <tr>
+                  <td><strong>Cloud &amp; Local Backup</strong></td>
+                  <td>Google Drive (<code>drive.file</code> only) + AES-256 <code>.lzbk</code></td>
+                  <td>Vendor-locked cloud sync</td>
+                </tr>
+                <tr>
+                  <td><strong>Receipt OCR &amp; Exports</strong></td>
+                  <td>On-device OCR + PDF, Excel (<code>.xlsx</code>), CSV</td>
+                  <td>Cloud OCR upload or paid export tier</td>
+                </tr>
+                <tr>
+                  <td><strong>Privacy &amp; Lock</strong></td>
+                  <td>Biometrics, App PIN, Stealth Decoy PIN</td>
+                  <td>Basic passcode or none</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Homepage FAQ Section for Search & User Clarity -->
     <section id="faq" class="section" style="padding-top: 8px;">
       <div class="container">
         <div class="section-header centered reveal">
           <span class="eyebrow">Frequently Asked Questions</span>
           <h2 class="display-lg">Everything about LedzR, answered.</h2>
-          <p class="lead">Fast answers on offline privacy, Quick Shake-to-Add, multi-workspace accounting, and encrypted Google Drive backups.</p>
+          <p class="lead">Fast answers on offline privacy, Quick Shake-to-Add, multi-workspace accounting, receipt OCR, and encrypted Google Drive backups.</p>
         </div>
 
         <div class="home-faq-grid reveal">
@@ -662,7 +760,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="faq-body">
-              <div class="faq-body-inner">LedzR supports password-protected AES-256 encrypted <code>.lzbk</code> archives, 5 rolling on-device auto-snapshots, and optional Google Drive daily backups using Google's narrow <code>drive.file</code> scope.</div>
+              <div class="faq-body-inner">LedzR supports password-protected AES-256 encrypted <code>.lzbk</code> archives, 5 rolling on-device auto-snapshots, and optional Google Drive daily backups using Google's narrow <code>drive.file</code> scope so LedzR only touches its own <code>LedzR Backups</code> folder.</div>
             </div>
           </div>
 
@@ -673,6 +771,26 @@
             </button>
             <div class="faq-body">
               <div class="faq-body-inner">Yes. Create unlimited isolated Workspace Profiles with independent currencies, color accents, and accounts (Cash, Bank, Wallet) while viewing your Consolidated Net Worth.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can LedzR scan receipts and export PDF or Excel statements?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">Yes. LedzR includes offline on-device Camera Receipt OCR for scanning bills and totals, plus one-tap branded PDF, Excel (<code>.xlsx</code>), and CSV exports for any custom date range.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do I download and verify the official LedzR Android APK?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">Download the signed <code>LedzR-v1.0.3.apk</code> (57.5 MB) from the <a href="/download" style="text-decoration:underline; font-weight:600;">Download page</a> and optionally verify its SHA-256 checksum before installing on Android 7.0+.</div>
             </div>
           </div>
         </div>
@@ -689,11 +807,11 @@
             <p class="lead" style="margin-top:10px;">Download LedzR directly to your Android phone—no account needed to start, Quick Shake ready out of the box, and optional daily Google Drive backup whenever you want.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:14px;">
-            <a href="./ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary">
+            <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download APK (57.5 MB)
             </a>
-            <a href="./download.html" class="btn btn-secondary">Install Guide &amp; SHA-256</a>
+            <a href="/download" class="btn btn-secondary">Install Guide &amp; SHA-256</a>
           </div>
         </div>
       </div>
@@ -705,7 +823,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="./index.html" class="brand-link" aria-label="LedzR Home">
+          <a href="/" class="brand-link" aria-label="LedzR Home">
             <img src="./assets/brand/logo-horizontal-light.png" alt="LedzR" width="1200" height="318" class="brand-logo-light" loading="lazy" />
             <img src="./assets/brand/logo-horizontal-dark.png" alt="LedzR" width="1200" height="318" class="brand-logo-dark" loading="lazy" />
           </a>
@@ -717,27 +835,28 @@
         <div class="footer-col">
           <h4>Product</h4>
           <ul>
-            <li><a href="./index.html">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="#quick-shake">Quick Shake-to-Add</a></li>
-            <li><a href="./features.html">All Features</a></li>
-            <li><a href="./download.html">Download APK</a></li>
+            <li><a href="/features">All Features</a></li>
+            <li><a href="/download">Download APK</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Legal &amp; Trust</h4>
           <ul>
-            <li><a href="./privacy.html">Privacy Policy</a></li>
-            <li><a href="./terms.html">Terms of Service</a></li>
-            <li><a href="./privacy.html#google-drive">Google Drive Data Policy</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/privacy#google-drive">Google Drive Data Policy</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Support</h4>
           <ul>
-            <li><a href="./contact.html">Contact &amp; FAQ</a></li>
+            <li><a href="/contact">Contact &amp; FAQ</a></li>
             <li><a href="mailto:isardurganand@gmail.com">isardurganand@gmail.com</a></li>
+            <li><a href="/llms.txt">AI / LLM Context</a></li>
           </ul>
         </div>
       </div>
