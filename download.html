@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Download LedzR v1.0.3 APK for Android — Free Offline Cashbook</title>
-  <meta name="description" content="Direct download of LedzR v1.0.3 Android APK (57.5 MB) with verified SHA-256 checksum. Free, private, offline-first cashbook with Quick Shake-to-Add, receipt OCR, and Google Drive backup." />
+  <meta name="description" content="Download the signed LedzR v1.0.3 Android APK (57.5 MB) with verified SHA-256 checksum. Free, ad-free offline cashbook with Quick Shake-to-Add &amp; Drive backup." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0b1324" />
   <link rel="canonical" href="https://ledzr.vercel.app/download" />
@@ -16,12 +16,14 @@
   <meta property="og:title" content="Download LedzR v1.0.3 APK for Android — Free Offline Cashbook" />
   <meta property="og:description" content="Direct download of LedzR v1.0.3 Android APK (57.5 MB) with verified SHA-256 checksum. Free, private, offline-first cashbook for Android 7.0+." />
   <meta property="og:url" content="https://ledzr.vercel.app/download" />
-  <meta property="og:image" content="https://ledzr.vercel.app/assets/brand/icon-rounded-512.png" />
-  <meta property="og:image:alt" content="LedzR Android App Icon" />
+  <meta property="og:image" content="https://ledzr.vercel.app/assets/brand/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Download LedzR v1.0.3 APK for Android" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Download LedzR v1.0.3 APK for Android" />
   <meta name="twitter:description" content="Direct download of LedzR v1.0.3 Android APK (57.5 MB) with verified SHA-256 checksum." />
-  <meta name="twitter:image" content="https://ledzr.vercel.app/assets/brand/icon-rounded-512.png" />
+  <meta name="twitter:image" content="https://ledzr.vercel.app/assets/brand/og-cover.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -225,7 +227,32 @@
               <li><strong>Complete Utilities &amp; Reports:</strong> Custom-date PDF/Excel/CSV statements, Offline Camera Receipt OCR, Cash Counter, Notebook, IOU Tracker, Recurring Bills, and Recycle Bin.</li>
               <li><strong>Security &amp; Accessibility:</strong> Fingerprint/Face Biometric Unlock, 4–6 digit App PIN, Stealth Decoy PIN, Light/Dark/High-Contrast themes, and Reduce Motion.</li>
             </ul>
+            <p style="margin-top:16px; color:var(--ink-secondary); font-size:0.92rem;">
+              Want to explore capabilities before installing? Read the <a href="/offline-cashbook" style="text-decoration:underline; font-weight:600;">Offline Cashbook Guide</a>, <a href="/quick-shake-expense-tracker" style="text-decoration:underline; font-weight:600;">Quick Shake Walkthrough</a>, or <a href="/encrypted-backup-security" style="text-decoration:underline; font-weight:600;">AES-256 &amp; Google Drive Security Overview</a>.
+            </p>
           </div>
+        </div>
+
+        <div class="bento-grid" style="margin-top:26px;">
+          <article class="bento-card span-6 reveal">
+            <h3>Verify APK SHA-256 Before Installing</h3>
+            <p>Every official release is signed and published via <a href="https://github.com/isar-durganand/LedzR-Website/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">GitHub Releases</a>. Verify your download matches the official SHA-256 hash on desktop before transferring to your phone:</p>
+            <pre style="margin:6px 0 0; padding:12px 14px; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--surface-border); overflow-x:auto; font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-primary);"><code># Windows PowerShell
+(Get-FileHash .\LedzR-v1.0.3.apk -Algorithm SHA256).Hash.ToLower()
+
+# macOS / Linux
+sha256sum LedzR-v1.0.3.apk</code></pre>
+          </article>
+
+          <article class="bento-card span-6 reveal reveal-delay-1">
+            <h3>Android Compatibility &amp; Optional Permissions</h3>
+            <p>LedzR supports Android 7.0 Nougat (API 24) through Android 16 (API 36) with zero required permissions to log cash offline. Optional permissions are requested only when you turn on a specific tool:</p>
+            <ul style="margin:4px 0 0; padding-left:18px; color:var(--ink-secondary); font-size:0.9rem; display:flex; flex-direction:column; gap:6px;">
+              <li><strong>Display Over Other Apps &amp; Motion:</strong> Needed only for 24/7 Background Quick Shake-to-Add.</li>
+              <li><strong>Camera:</strong> Needed only when tapping <em>Scan Receipt</em> for offline on-device OCR.</li>
+              <li><strong>Google Drive (<code>drive.file</code>):</strong> Optional cloud backup inside your private <code>LedzR Backups</code> folder.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -235,10 +262,12 @@
     <div class="container">
       <div class="footer-bottom" style="border-top:none; padding-top:0;">
         <span>&copy; 2026 LedzR · Private Offline Ledger</span>
-        <div style="display:flex; gap:18px;">
+        <div style="display:flex; flex-wrap:wrap; gap:18px;">
           <a href="/features">Features</a>
+          <a href="/offline-cashbook">Offline Cashbook</a>
+          <a href="/quick-shake-expense-tracker">Quick Shake</a>
+          <a href="/encrypted-backup-security">Security</a>
           <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
           <a href="/contact">Contact</a>
         </div>
       </div>
