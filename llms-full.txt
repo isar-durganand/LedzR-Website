@@ -6,6 +6,9 @@ LedzR (`com.ledzr.app`) is an offline-first personal, household, and small-busin
 - Official Website: https://ledzr.vercel.app/
 - Features Page: https://ledzr.vercel.app/features
 - Download Page: https://ledzr.vercel.app/download
+- Expense Tracker App Guide: https://ledzr.vercel.app/expense-tracker-app
+- Budget Manager App Guide: https://ledzr.vercel.app/budget-manager-app
+- Income & Expense Tracker Guide: https://ledzr.vercel.app/income-expense-tracker
 - Offline Cashbook Guide: https://ledzr.vercel.app/offline-cashbook
 - Quick Shake-to-Add Guide: https://ledzr.vercel.app/quick-shake-expense-tracker
 - Encrypted Backup & Security Guide: https://ledzr.vercel.app/encrypted-backup-security

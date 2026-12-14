@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Income &amp; Expense Tracker for Android — LedzR</title>
+  <meta name="description" content="Track daily Cash In, Cash Out, carry-forward balances, atomic account transfers, IOUs &amp; recurring bills offline on Android with PDF/Excel exports using LedzR." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1324" />
+  <link rel="canonical" href="https://ledzr.vercel.app/income-expense-tracker" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://ledzr.vercel.app/llms.txt" />
+  <script>document.documentElement.classList.add('js-ready');</script>
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LedzR" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Daily Income &amp; Expense Tracker for Android — LedzR" />
+  <meta property="og:description" content="Log daily Cash In and Cash Out with live running balances, monthly calendar heatmaps, atomic transfers, and one-tap PDF or Excel reports." />
+  <meta property="og:url" content="https://ledzr.vercel.app/income-expense-tracker" />
+  <meta property="og:image" content="https://ledzr.vercel.app/assets/brand/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Daily Income &amp; Expense Tracker for Android — LedzR" />
+  <meta name="twitter:description" content="Cash In, Cash Out, carry-forward balances, Cashflow Calendar, and PDF/Excel statements—free and offline on Android." />
+  <meta name="twitter:image" content="https://ledzr.vercel.app/assets/brand/og-cover.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Daily Income and Expense Tracker for Android — Cash In, Cash Out & Calendar Cashflow",
+        "description": "How LedzR tracks daily income and expenses offline with carry-forward balances, atomic account transfers, cashflow calendar, IOU tracking, and PDF/Excel reports.",
+        "url": "https://ledzr.vercel.app/income-expense-tracker",
+        "image": "https://ledzr.vercel.app/assets/brand/og-cover.png",
+        "author": { "@type": "Organization", "name": "LedzR", "url": "https://ledzr.vercel.app/" },
+        "publisher": { "@type": "Organization", "name": "LedzR", "url": "https://ledzr.vercel.app/" },
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does transferring cash between my Bank and Cash wallet inflate income or expenses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. LedzR uses atomic Account Transfers between Cash, Bank, and Wallet accounts so moving money between your own accounts updates balances accurately without skewing Cash In or Cash Out reports."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export my income and expense ledger to PDF or Excel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Export formatted Vector PDF, Excel (.xlsx), or CSV statements for This Month, Last Month, Last 3 Months, or any custom From-To date range."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ledzr.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Income & Expense Tracker", "item": "https://ledzr.vercel.app/income-expense-tracker" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-link" aria-label="LedzR Home">
+        <img src="./assets/brand/logo-horizontal-light.png" alt="LedzR" width="1200" height="318" class="brand-logo-light" />
+        <img src="./assets/brand/logo-horizontal-dark.png" alt="LedzR" width="1200" height="318" class="brand-logo-dark" />
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#quick-shake" class="nav-link">Quick Shake</a>
+        <a href="/features" class="nav-link">Features</a>
+        <a href="/download" class="nav-link">Download</a>
+        <a href="/privacy" class="nav-link">Privacy</a>
+        <a href="/terms" class="nav-link">Terms</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary btn-sm nav-desktop-cta">Download APK</a>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" data-mobile-drawer>
+    <a href="/" class="nav-link">Home</a>
+    <a href="/#quick-shake" class="nav-link">Quick Shake-to-Add</a>
+    <a href="/features" class="nav-link">All Features</a>
+    <a href="/download" class="nav-link">Download &amp; Install</a>
+    <a href="/privacy" class="nav-link">Privacy Policy</a>
+    <a href="/terms" class="nav-link">Terms of Service</a>
+    <a href="/contact" class="nav-link">Contact &amp; Support</a>
+    <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary" style="margin-top:12px;">Download LedzR v1.0.3 APK</a>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow">Cash In &amp; Cash Out Register</span>
+        <h1 class="display-xl">Daily <span class="gold-italic">Income &amp; Expense Tracker</span> for Android.</h1>
+        <p class="lead">Balance every day cleanly with carry-forward opening totals, per-row running balances, a monthly cashflow calendar, atomic account transfers, and branded PDF/Excel statements.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split-band">
+          <div>
+            <h2 class="display-md">Every Rupee or Dollar Accounted For — Day by Day</h2>
+            <p style="margin-top:12px; color:var(--ink-secondary);">
+              Whether you track salary inflows against monthly living costs or run a small shop cash register, <strong>LedzR</strong> keeps both Cash In and Cash Out balanced with full transparency.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Carry-Forward &amp; Running Balance:</strong> See yesterday's closing total at the top and a live running balance beside every single transaction row.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Interactive Monthly Cashflow Calendar:</strong> Inspect green Cash In and red Cash Out totals for each day of the month—tap any date to inspect or add a pre-dated entry.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Atomic Transfers, IOUs &amp; Denomination Counter:</strong> Move cash between Cash and Bank cleanly, track money lent/borrowed, and reconcile physical cash drawers.</span>
+              </li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+              <a href="/download" class="btn btn-primary">Download LedzR APK (57.5 MB)</a>
+              <a href="/budget-manager-app" class="btn btn-secondary">Explore Budget Manager</a>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center;">
+            <div class="phone-frame" style="width:min(286px, 78vw);">
+              <div class="phone-screen">
+                <img src="./assets/screenshots/calendar-view.jpg" alt="LedzR Daily Income and Expense Cashflow Calendar" width="780" height="1693" class="is-active" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 LedzR · Private Offline Ledger</span>
+        <div style="display:flex; flex-wrap:wrap; gap:18px;">
+          <a href="/">Home</a>
+          <a href="/expense-tracker-app">Expense Tracker</a>
+          <a href="/budget-manager-app">Budget Manager</a>
+          <a href="/offline-cashbook">Offline Cashbook</a>
+          <a href="/download">Download APK</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

@@ -6,6 +6,9 @@
 - [Home & Overview](https://ledzr.vercel.app/): Flagship landing page, Quick Shake-to-Add spotlight, 12 real Android screenshots, feature comparison, and FAQ.
 - [All Features](https://ledzr.vercel.app/features): Deep-dive into Quick Shake-to-Add, Entry Editor & Receipt OCR, Analytics & Calendar, Cash Counter, Notebook, IOU Tracker, Recurring Bills, and Security.
 - [Download Android APK (v1.0.3)](https://ledzr.vercel.app/download): Signed release APK (`57.5 MB`), SHA-256 checksum, and step-by-step Android installation instructions.
+- [Expense Tracker App](https://ledzr.vercel.app/expense-tracker-app): Offline Android expense tracker with 3-second Quick Shake entry, Receipt OCR, Daily Burn, and zero ads.
+- [Budget Manager App](https://ledzr.vercel.app/budget-manager-app): Monthly category budgets, Savings Rate ring, 6-month cashflow charts, and multi-workspace budget limits.
+- [Income & Expense Tracker](https://ledzr.vercel.app/income-expense-tracker): Daily Cash In / Cash Out ledger with carry-forward balances, Cashflow Calendar, atomic transfers, and PDF/Excel export.
 - [Offline Cashbook Guide](https://ledzr.vercel.app/offline-cashbook): Carry-forward daily ledger, multi-workspace accounting, Cash Counter, IOU Tracker, and PDF/Excel/CSV reports.
 - [Quick Shake-to-Add Guide](https://ledzr.vercel.app/quick-shake-expense-tracker): How 24/7 screen-gated double-shake expense entry works with zero standby battery drain.
 - [AES-256 & Google Drive Backup Security](https://ledzr.vercel.app/encrypted-backup-security): Technical guide to `.lzbk` encryption, `drive.file` scope isolation, biometrics, and Stealth Decoy PIN.

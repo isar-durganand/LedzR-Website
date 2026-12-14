@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Expense Tracker App for Android (Offline) — LedzR</title>
+  <meta name="description" content="Best offline expense tracker app for Android without ads. LedzR logs expenses in 3s via Quick Shake-to-Add with Receipt OCR, analytics &amp; encrypted Drive backup." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1324" />
+  <link rel="canonical" href="https://ledzr.vercel.app/expense-tracker-app" />
+  <link rel="alternate" type="text/plain" title="LLM Context" href="https://ledzr.vercel.app/llms.txt" />
+  <script>document.documentElement.classList.add('js-ready');</script>
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LedzR" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Private Expense Tracker App for Android (Offline) — LedzR" />
+  <meta property="og:description" content="Log daily expenses in 3 seconds with Quick Shake-to-Add, offline Receipt OCR, analytics, and AES-256 encrypted backups—zero ads, zero sign-up." />
+  <meta property="og:url" content="https://ledzr.vercel.app/expense-tracker-app" />
+  <meta property="og:image" content="https://ledzr.vercel.app/assets/brand/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Private Expense Tracker App for Android (Offline) — LedzR" />
+  <meta name="twitter:description" content="Offline-first Android expense tracker with 3-second Quick Shake entry, Receipt OCR, and zero ads." />
+  <meta name="twitter:image" content="https://ledzr.vercel.app/assets/brand/og-cover.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Private Offline Expense Tracker App for Android — Why LedzR Stands Out",
+        "description": "How LedzR tracks daily expenses offline on Android with 3-second Quick Shake-to-Add, on-device Receipt OCR, zero ads, and AES-256 backups.",
+        "url": "https://ledzr.vercel.app/expense-tracker-app",
+        "image": "https://ledzr.vercel.app/assets/brand/og-cover.png",
+        "author": { "@type": "Organization", "name": "LedzR", "url": "https://ledzr.vercel.app/" },
+        "publisher": { "@type": "Organization", "name": "LedzR", "url": "https://ledzr.vercel.app/" },
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes LedzR different from other Android expense tracker apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LedzR combines 100% offline SQLite privacy, zero ads or paywalls, and Quick Shake-to-Add—letting you double-shake your phone to record cash expenses over any screen in 3 seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I scan paper receipts offline in LedzR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LedzR includes on-device Camera Receipt OCR that reads receipt totals, dates, and itemized lines locally without uploading images to external cloud servers."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ledzr.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Expense Tracker App", "item": "https://ledzr.vercel.app/expense-tracker-app" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-link" aria-label="LedzR Home">
+        <img src="./assets/brand/logo-horizontal-light.png" alt="LedzR" width="1200" height="318" class="brand-logo-light" />
+        <img src="./assets/brand/logo-horizontal-dark.png" alt="LedzR" width="1200" height="318" class="brand-logo-dark" />
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#quick-shake" class="nav-link">Quick Shake</a>
+        <a href="/features" class="nav-link">Features</a>
+        <a href="/download" class="nav-link">Download</a>
+        <a href="/privacy" class="nav-link">Privacy</a>
+        <a href="/terms" class="nav-link">Terms</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary btn-sm nav-desktop-cta">Download APK</a>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" data-mobile-drawer>
+    <a href="/" class="nav-link">Home</a>
+    <a href="/#quick-shake" class="nav-link">Quick Shake-to-Add</a>
+    <a href="/features" class="nav-link">All Features</a>
+    <a href="/download" class="nav-link">Download &amp; Install</a>
+    <a href="/privacy" class="nav-link">Privacy Policy</a>
+    <a href="/terms" class="nav-link">Terms of Service</a>
+    <a href="/contact" class="nav-link">Contact &amp; Support</a>
+    <a href="/ledzr-v1.0.3.apk" download="LedzR-v1.0.3.apk" class="btn btn-primary" style="margin-top:12px;">Download LedzR v1.0.3 APK</a>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow">Android Expense Tracker · Zero Ads</span>
+        <h1 class="display-xl">Private Offline <span class="gold-italic">Expense Tracker App</span> for Android.</h1>
+        <p class="lead">Track daily spending without bank logins, banner ads, or cloud tracking. Log cash expenses in 3 seconds with Quick Shake-to-Add, scan receipts offline, and export clean PDF or Excel reports.</p>
+      </div>
+    </section>
+
+    <div class="container prose-shell">
+      <aside class="toc-nav" aria-label="On this page">
+        <div class="toc-title">On This Page</div>
+        <a href="#speed">3-Second Expense Logging</a>
+        <a href="#receipts">Receipt OCR &amp; Itemization</a>
+        <a href="#burn">Daily Burn &amp; Insights</a>
+        <a href="#privacy">Why Offline Matters</a>
+      </aside>
+
+      <article class="prose-card">
+        <h2 id="speed">1. Built for Speed: Log Expenses Before You Pocket Your Wallet</h2>
+        <p>
+          Even the most feature-rich expense tracker app fails if entering a cup of coffee takes six taps. <strong>LedzR</strong> solves expense-tracking fatigue with <strong>Quick Shake-to-Add</strong>: double-shake your Android phone while the screen is awake and a floating <em>Quick Cash Out</em> keypad appears over any screen with one-tap smart tags (<em>Lunch</em>, <em>Fuel</em>, <em>Tea / Snacks</em>, <em>Shopping</em>).
+        </p>
+        <p>
+          Prefer full transaction detail? Opening the main editor gives you an inline calculator, custom categories, date/time stepper, and instant switching between Cash, Bank, and Wallet accounts.
+        </p>
+
+        <h2 id="receipts">2. On-Device Camera Receipt OCR &amp; Itemized Bills</h2>
+        <p>
+          Snap a receipt photo inside the editor and LedzR extracts vendor text, totals, and line items locally on your device—no cloud upload required. Attach Gallery images or PDF invoices alongside itemized entries so warranty claims and reimbursements stay organized in one place.
+        </p>
+
+        <h2 id="burn">3. Know Your Daily Burn Rate &amp; Category Breakdown</h2>
+        <p>
+          Inside Analytics, LedzR turns raw spending logs into clear signals: see your <strong>Daily Burn</strong> average, projected monthly expenditure, <strong>Savings Rate</strong>, 6-month cashflow comparison, and category donut chart—plus one-tap PDF, Excel (<code>.xlsx</code>), and CSV exports.
+        </p>
+
+        <h2 id="privacy">4. Zero Ads, Zero Account Sign-Up, Full Data Ownership</h2>
+        <p>
+          Unlike cloud expense apps that monetize financial habits or require bank credentials, LedzR keeps every transaction on your phone guarded by Biometrics, App PIN, or a Stealth Decoy PIN—with optional AES-256 <code>.lzbk</code> archives and narrow <code>drive.file</code> Google Drive backups.
+        </p>
+
+        <div class="callout-box">
+          <strong>Explore related LedzR tools:</strong> Manage monthly category limits in our <a href="/budget-manager-app" style="text-decoration:underline; font-weight:700;">Budget Manager guide</a> or track dual inflows and outflows in the <a href="/income-expense-tracker" style="text-decoration:underline; font-weight:700;">Income &amp; Expense Tracker guide</a>.
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+          <a href="/download" class="btn btn-primary">Download LedzR v1.0.3 APK (57.5 MB)</a>
+          <a href="/features" class="btn btn-secondary">See All Features</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 LedzR · Private Offline Ledger</span>
+        <div style="display:flex; flex-wrap:wrap; gap:18px;">
+          <a href="/">Home</a>
+          <a href="/budget-manager-app">Budget Manager</a>
+          <a href="/income-expense-tracker">Income &amp; Expense</a>
+          <a href="/offline-cashbook">Offline Cashbook</a>
+          <a href="/download">Download APK</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>
