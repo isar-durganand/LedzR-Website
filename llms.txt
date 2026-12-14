@@ -28,4 +28,5 @@
 
 ## Full Documentation for AI Agents
 - [Complete LedzR Knowledge Base (llms-full.txt)](https://ledzr.vercel.app/llms-full.txt)
+- [RSS Releases & Guides Feed](https://ledzr.vercel.app/feed.xml)
 - [XML Sitemap](https://ledzr.vercel.app/sitemap.xml)

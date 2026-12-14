@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>LedzR — Offline Cashbook, Expense Tracker &amp; Budget Manager for Android</title>
+    <link>https://ledzr.vercel.app/</link>
+    <description>Official releases, privacy guides, and product updates for LedzR, a free offline-first expense tracker, budget manager, and cashbook for Android.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 14 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <atom:link href="https://ledzr.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+
+    <item>
+      <title>LedzR v1.0.3 Signed Android APK Release (57.5 MB)</title>
+      <link>https://ledzr.vercel.app/download</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/download#v1.0.3</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Download signed LedzR v1.0.3 APK for Android 7.0+ with verified SHA-256 checksum, Quick Shake-to-Add overlay, on-device Receipt OCR, analytics, PDF/Excel reports, and optional Google Drive backup.</description>
+    </item>
+
+    <item>
+      <title>Private Offline Expense Tracker App for Android — LedzR</title>
+      <link>https://ledzr.vercel.app/expense-tracker-app</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/expense-tracker-app</guid>
+      <pubDate>Mon, 14 Dec 2026 14:30:00 GMT</pubDate>
+      <description>How LedzR logs daily expenses in 3 seconds via Quick Shake-to-Add, offline Camera Receipt OCR, Daily Burn tracking, and zero ads or account lock-in.</description>
+    </item>
+
+    <item>
+      <title>Calm Offline Budget Manager App for Android — LedzR</title>
+      <link>https://ledzr.vercel.app/budget-manager-app</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/budget-manager-app</guid>
+      <pubDate>Mon, 14 Dec 2026 14:25:00 GMT</pubDate>
+      <description>Set monthly category budgets, track Savings Rate and 6-month cashflow trends, and isolate Personal, Family, and Business budgets locally on Android.</description>
+    </item>
+
+    <item>
+      <title>Daily Income &amp; Expense Tracker for Android — LedzR</title>
+      <link>https://ledzr.vercel.app/income-expense-tracker</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/income-expense-tracker</guid>
+      <pubDate>Mon, 14 Dec 2026 14:20:00 GMT</pubDate>
+      <description>Track Cash In, Cash Out, carry-forward balances, atomic Cash/Bank/Wallet transfers, IOU tracking, and branded PDF/Excel statements without subscriptions.</description>
+    </item>
+
+    <item>
+      <title>Offline Cashbook App for Android — Daily Carry-Forward Ledger</title>
+      <link>https://ledzr.vercel.app/offline-cashbook</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/offline-cashbook</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Multi-workspace offline cashbook with date-locked transactions, Cash Denomination Counter, Quick Notebook, and soft-delete Recycle Bin.</description>
+    </item>
+
+    <item>
+      <title>Quick Shake-to-Add Expense Tracker Overlay (Zero Standby Drain)</title>
+      <link>https://ledzr.vercel.app/quick-shake-expense-tracker</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/quick-shake-expense-tracker</guid>
+      <pubDate>Sat, 12 Dec 2026 11:30:00 GMT</pubDate>
+      <description>How LedzR's screen-gated accelerometer detector lets you log expenses over any screen with smart chips while pausing immediately when the screen turns off.</description>
+    </item>
+
+    <item>
+      <title>AES-256 Encrypted .lzbk Vault &amp; Least-Privilege Google Drive Security</title>
+      <link>https://ledzr.vercel.app/encrypted-backup-security</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/encrypted-backup-security</guid>
+      <pubDate>Sat, 12 Dec 2026 11:00:00 GMT</pubDate>
+      <description>Technical overview of LedzR's app-private SQLite database, AES-256-GCM .lzbk vaults, Google Drive drive.file scope isolation, Biometric Lock, and Stealth Decoy PIN.</description>
+    </item>
+
+    <item>
+      <title>LedzR Complete Feature Walkthrough</title>
+      <link>https://ledzr.vercel.app/features</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/features</guid>
+      <pubDate>Fri, 11 Dec 2026 11:00:00 GMT</pubDate>
+      <description>Explore all LedzR Android capabilities: Quick Shake-to-Add, Entry Editor with OCR, Analytics &amp; Budgets, Calendar View, Utilities Hub, and Security.</description>
+    </item>
+
+    <item>
+      <title>LedzR — Private Offline Ledger &amp; Quick Shake Cashbook</title>
+      <link>https://ledzr.vercel.app/</link>
+      <guid isPermaLink="true">https://ledzr.vercel.app/</guid>
+      <pubDate>Fri, 11 Dec 2026 10:00:00 GMT</pubDate>
+      <description>Flagship overview of LedzR for Android: offline expense tracking, multi-workspace cashbooks, and privacy-first backups.</description>
+    </item>
+  </channel>
+</rss>

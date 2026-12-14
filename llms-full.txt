@@ -15,6 +15,7 @@ LedzR (`com.ledzr.app`) is an offline-first personal, household, and small-busin
 - Privacy Policy: https://ledzr.vercel.app/privacy
 - Terms of Service: https://ledzr.vercel.app/terms
 - Contact & Support: https://ledzr.vercel.app/contact (`isardurganand@gmail.com`)
+- RSS Feed: https://ledzr.vercel.app/feed.xml
 
 ## Release & Verification Details
 - Application Name: LedzR

@@ -11,7 +11,7 @@
 [![Offline First](https://img.shields.io/badge/Privacy-100%25%20Offline--First-0e9f6e?style=for-the-badge)](#privacy--security-architecture)
 [![Zero Ads](https://img.shields.io/badge/Pricing-Free%20%C2%B7%20Zero%20Ads-2563eb?style=for-the-badge)](#why-ledzr)
 
-[Live Website](https://ledzr.vercel.app/) · [Download Signed APK](https://ledzr.vercel.app/download) · [All Features](https://ledzr.vercel.app/features) · [Privacy Policy](https://ledzr.vercel.app/privacy) · [Terms](https://ledzr.vercel.app/terms) · [Contact & FAQ](https://ledzr.vercel.app/contact)
+[Live Website](https://ledzr.vercel.app/) · [Download Signed APK](https://ledzr.vercel.app/download) · [All Features](https://ledzr.vercel.app/features) · [Expense Tracker Guide](https://ledzr.vercel.app/expense-tracker-app) · [Budget Manager Guide](https://ledzr.vercel.app/budget-manager-app) · [Income & Expense Tracker](https://ledzr.vercel.app/income-expense-tracker) · [Privacy Policy](https://ledzr.vercel.app/privacy) · [Contact & FAQ](https://ledzr.vercel.app/contact)
 
 </div>
 
@@ -112,6 +112,20 @@ sha256sum LedzR-v1.0.3.apk
 2. Open `LedzR-v1.0.3.apk` from your browser's Downloads bar or the Android Files app.
 3. If prompted, tap **Settings** → toggle **Allow from this source**, then return and tap **Install**.
 4. *(Optional)* Open **Tools → Shake-to-Add** inside LedzR and grant **Display over other apps** to activate 24/7 Quick Shake entry over any screen.
+5. *(Optional Automatic Updates Without Google Play)* Add `https://github.com/isar-durganand/LedzR-Website` inside [Obtainium](https://obtainium.im/) to receive automatic update alerts for new signed GitHub APK releases.
+
+---
+
+## Topic Guides & Use-Case Hubs
+
+| Guide | What It Covers | Link |
+| :--- | :--- | :--- |
+| **Expense Tracker App for Android** | 3-second Quick Shake entry, offline Receipt OCR, Daily Burn & zero-ads tracking | [ledzr.vercel.app/expense-tracker-app](https://ledzr.vercel.app/expense-tracker-app) |
+| **Budget Manager App for Android** | Monthly category budgets, Savings Rate ring, 6-month cashflow & workspaces | [ledzr.vercel.app/budget-manager-app](https://ledzr.vercel.app/budget-manager-app) |
+| **Daily Income & Expense Tracker** | Carry-forward Cash In / Cash Out ledger, atomic transfers, IOUs & PDF/Excel export | [ledzr.vercel.app/income-expense-tracker](https://ledzr.vercel.app/income-expense-tracker) |
+| **Offline Cashbook App** | Daily ledger workflows, Cash Denomination Counter, Notebook & Recycle Bin | [ledzr.vercel.app/offline-cashbook](https://ledzr.vercel.app/offline-cashbook) |
+| **Quick Shake-to-Add Overlay** | Screen-gated accelerometer engine with smart chips & zero standby drain | [ledzr.vercel.app/quick-shake-expense-tracker](https://ledzr.vercel.app/quick-shake-expense-tracker) |
+| **Encrypted Backup & Security** | AES-256-GCM `.lzbk` archives, `drive.file` Drive isolation & Stealth Decoy PIN | [ledzr.vercel.app/encrypted-backup-security](https://ledzr.vercel.app/encrypted-backup-security) |
 
 ---
 
@@ -131,9 +145,15 @@ This repository powers the official **LedzR** marketing, documentation, and dire
 
 ```text
 .
-├── index.html                          # Landing page (Hero, Quick Shake, Coverflow Carousel, Comparison, FAQ)
+├── index.html                          # Landing page (Hero, Quick Shake, Coverflow Carousel, Bento Guides, Comparison, FAQ)
 ├── features.html                       # Filterable feature deep-dive & visual walkthroughs
-├── download.html                       # Signed APK download, SHA-256 verification & Android install guide
+├── download.html                       # Signed APK download, SHA-256 verification, Obtainium & Android install guide
+├── expense-tracker-app.html            # High-intent guide: Private Offline Expense Tracker App
+├── budget-manager-app.html             # High-intent guide: Calm Offline Budget Manager App
+├── income-expense-tracker.html         # High-intent guide: Daily Income & Expense Tracker
+├── offline-cashbook.html               # Guide: Offline Cashbook & Multi-Workspace Accounting
+├── quick-shake-expense-tracker.html    # Guide: 24/7 Screen-Gated Quick Shake Expense Overlay
+├── encrypted-backup-security.html      # Guide: AES-256 .lzbk Vault & Google Drive Security
 ├── privacy.html                        # Privacy Policy & Google Drive Limited Use disclosure
 ├── terms.html                          # Terms of Service
 ├── contact.html                        # Support email composer & FAQ accordion
@@ -141,20 +161,21 @@ This repository powers the official **LedzR** marketing, documentation, and dire
 ├── manifest.webmanifest                # Web App Manifest
 ├── vercel.json                         # Clean URLs, signed APK release redirect & crawler/cache headers
 ├── robots.txt                          # Search engine & AI crawler permissions
-├── sitemap.xml                         # XML Sitemap + Image Sitemap
+├── sitemap.xml                         # XML Sitemap + Image Sitemap (12 canonical URLs)
+├── feed.xml                            # RSS 2.0 feed + WebSub hub declaration
 ├── llms.txt                            # Concise AI/LLM discovery entry point
 ├── llms-full.txt                       # Complete AI knowledge base for LedzR v1.0.3
 ├── ledzr-indexnow-9f4e2a7c8b1d.txt     # IndexNow instant indexing verification key
 └── assets/
-    ├── brand/                          # Official logos, favicons & 120×120 Google OAuth branding logo
+    ├── brand/                          # Official logos, favicons, og-cover.png & 120×120 Google OAuth branding logo
     ├── css/styles.css                  # Responsive Swiss-glass design system (Light/Dark) + Coverflow CSS
     ├── js/main.js                      # Theme persistence, Coverflow engine, Lightbox, Filters & Mailto
     └── screenshots/                    # All 12 real Android screenshots (780×1693)
 ```
 
-### Website Highlights
+### Technical SEO, Distribution & AI Discovery
 - **Full-Viewport 3-Up Curved Coverflow Carousel:** Interactive, touch/swipe/keyboard-accessible showcase with vertical caption transitions, category filters, and full-size Lightbox zoom.
-- **Technical SEO & GEO (AI Search):** Clean extensionless routing (`/features`, `/download`, `/privacy`, `/terms`, `/contact`), `@id`-linked Schema.org JSON-LD (`WebSite`, `Organization`, `SoftwareApplication`, `FAQPage`, `HowTo`, `ItemList`, `BreadcrumbList`), `llms.txt` / `llms-full.txt`, non-blocking fonts, and IndexNow integration.
+- **Technical SEO & GEO (AI Search):** Clean extensionless routing (`/features`, `/download`, `/expense-tracker-app`, `/budget-manager-app`, `/income-expense-tracker`, `/offline-cashbook`, `/quick-shake-expense-tracker`, `/encrypted-backup-security`, `/privacy`, `/terms`, `/contact`), `@id`-linked Schema.org JSON-LD, `llms.txt` / `llms-full.txt`, RSS `feed.xml` with WebSub, and IndexNow integration.
 - **Responsive Across All Devices:** Tested across `320px`, `375px`, `768px`, `1045px`, and `1366px` viewports with a fixed top header, mobile drawer, and zero horizontal overflow.
 
 ### Preview Locally
@@ -175,6 +196,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1', 8080), H).serve_forever()"
 
 - **Developer Email:** [isardurganand@gmail.com](mailto:isardurganand@gmail.com)
 - **Web Contact & FAQ:** [ledzr.vercel.app/contact](https://ledzr.vercel.app/contact)
+- **RSS Updates Feed:** [ledzr.vercel.app/feed.xml](https://ledzr.vercel.app/feed.xml)
 - **AI / LLM Context:** [ledzr.vercel.app/llms.txt](https://ledzr.vercel.app/llms.txt) · [ledzr.vercel.app/llms-full.txt](https://ledzr.vercel.app/llms-full.txt)
 
 ---
